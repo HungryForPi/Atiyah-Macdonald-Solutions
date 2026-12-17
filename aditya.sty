@@ -1,0 +1,188 @@
+\ProvidesPackage{aditya}
+
+\newif\ifhw
+\newif\ifpaper
+\newif\ifnotes
+\newif\ifdiary
+
+\DeclareOption{hw}{\hwtrue}
+\DeclareOption{paper}{\papertrue}
+\DeclareOption{notes}{\notestrue}
+\DeclareOption{diary}{\diarytrue}
+
+\ProcessOptions\relax
+
+\usepackage{microtype} % nice typographic tweaks
+
+\usepackage{mathtools} % amsmath but improved
+\usepackage{amssymb}
+\usepackage[all]{onlyamsmath} % produces warnings for bad LaTeX (e.g. $$ $$)
+
+\usepackage{amsthm,thmtools}
+%\usepackage{ntheorem} % TODO see if i want this
+\usepackage[framemethod=TikZ]{mdframed} % pretty boxes
+
+\usepackage{graphicx} % for graphics
+\usepackage[dvipsnames,svgnames]{xcolor} % colors!
+
+\usepackage[textsize=scriptsize]{todonotes} % TODO tweak settings
+
+\newcommand{\question}[1]{\todo[color=green!40]{#1}}
+
+\usepackage[shortlabels]{enumitem} % list utilities
+
+% ^apparently bad practice according to TeXSE thread? /shrug
+% TODO make the margin depend on some kind of ``draft'' package option
+
+\usepackage{booktabs} % nicer tables
+\usepackage{array} % also some table and array utilities
+% (idk how to use the above at all)
+
+\usepackage{titling} % lets you edit \maketitle and \thanks
+
+\usepackage{yhmath}
+% has some nice big delimiters and stuff, e.g. very wide \widehats?
+
+\usepackage{mathrsfs} % provides \mathscr, among other things
+
+\usepackage{tikz-cd} % commutative diagrams (TODO is there better? me no like)
+
+\usepackage[english]{isodate} % ISO 8601 supremacy!!!!
+\isodate % sets date format to ISO
+
+\usepackage[xspace]{ellipsis} % \dots spacing tweak
+
+\usepackage{csquotes}
+
+\usepackage[OT1]{fontenc} % needed for two headed right arrow
+
+\usepackage{hyperref} % should be loaded close to last or something?
+\usepackage{cleveref} % should be loaded after hyperref
+
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue
+}
+
+
+% common mathbb letters (define others manually as needed)
+\providecommand{\CC}{\mathbb C}
+\providecommand{\FF}{\mathbb F}
+\providecommand{\NN}{\mathbb N}
+\providecommand{\QQ}{\mathbb Q}
+\providecommand{\RR}{\mathbb R}
+\providecommand{\ZZ}{\mathbb Z}
+\providecommand{\RP}{\mathbb RP}
+\providecommand{\CP}{\mathbb CP}
+
+\providecommand{\ol}{\overline}
+
+\providecommand{\tensor}{\otimes}
+
+\DeclareMathOperator{\tor}{Tor}
+\DeclareMathOperator{\ext}{Ext}
+\DeclareMathOperator{\gal}{Gal}
+\DeclareMathOperator{\pow}{Pow}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\coker}{coker}
+
+\renewcommand{\hom}{\operatorname{Hom}}
+\providecommand{\tor}{\operatorname{Tor}}
+\providecommand{\ext}{\operatorname{Ext}}
+\providecommand{\gal}{\operatorname{Gal}}
+\providecommand{\img}{\operatorname{im}}
+
+% very common delimiters
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\paren}{\lparen}{\rparen}
+\DeclarePairedDelimiter{\brk}{\lbrack}{\rbrack}
+\DeclarePairedDelimiter{\brc}{\lbrace}{\rbrace}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\innerprod}{\langle}{\rangle}
+
+\newcommand{\dd}{\mathrm{d}}
+\providecommand{\ul}{\underline}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\half}{\frac{1}{2}}
+\providecommand{\dg}{^\circ}
+\providecommand{\ii}{\item}
+\providecommand{\setdiff}{\smallsetminus}
+\providecommand{\alert}[1]{{\sffamily\textbf{\textcolor{blue}{#1}}}}
+\providecommand{\inv}{^{-1}}
+\providecommand{\vocab}[1]{{\textbf{\textcolor{ForestGreen}{#1}}}}
+\newcommand{\too}{\longrightarrow}
+\newcommand{\ot}{\leftarrow}
+\newcommand{\oot}{\longleftarrow}
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\otni}{\hookleftarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\otno}{\twoheadleftarrow}
+\newcommand{\oname}{\operatorname}
+\newcommand{\dirlim}{\varinjlim}
+\newcommand{\invlim}{\varprojlim}
+
+% TODO theorem styles!
+
+\ifhw
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+    \newenvironment{soln}{\begin{proof}[Solution]}{\end{proof}}
+    \declaretheoremstyle[spaceabove=6pt,spacebelow=6pt]{boldhead}
+    \declaretheorem[style=boldhead,name=Problem]{problem}
+    \declaretheorem[style=boldhead,name=Exercise]{exercise}
+    \declaretheorem[style=boldhead,name=Lemma,numberwithin=problem]{lemma}
+    \declaretheorem[style=boldhead,name=Remark,numbered=no]{remark}
+    
+    % place title at top right
+    \setlength{\droptitle}{-8ex}
+    \pretitle{\begin{flushright}\Large\bfseries}
+    \posttitle{\par\end{flushright}}
+    \preauthor{\begin{flushright}}
+    \postauthor{\end{flushright}}
+    \predate{\begin{flushright}}
+    \postdate{\end{flushright}}
+\else\ifdiary
+\usepackage[marginparwidth=1.7in,top=1in,bottom=1in,left=1in,right=2in]{geometry}
+    \newenvironment{soln}{\begin{proof}[Solution]}{\end{proof}}
+    \declaretheoremstyle[spaceabove=6pt,spacebelow=6pt,bodyfont=\normalfont]{boldhead}
+    \declaretheorem[style=boldhead,name=Theorem,numberwithin=section]{theorem}
+    \declaretheorem[style=boldhead,name=Lemma,sibling=theorem]{lemma}
+    \declaretheorem[style=boldhead,name=Definition,sibling=theorem]{definition}
+    \declaretheorem[style=boldhead,name=Proposition,sibling=theorem]{prop}
+    \declaretheorem[style=boldhead,name=Corollary,sibling=theorem]{corollary}
+    \declaretheorem[style=boldhead,name=Remark,sibling=theorem]{remark}
+    \declaretheorem[style=boldhead,name=Example,sibling=theorem]{example}
+    \declaretheorem[style=boldhead,name=Exercise,sibling=theorem]{exercise}
+\else\ifnotes
+\usepackage[marginparwidth=1.7in,top=1in,bottom=1in,left=1in,right=2in]{geometry}
+    \newenvironment{soln}{\begin{proof}[Solution]}{\end{proof}}
+    \declaretheoremstyle[spaceabove=6pt,spacebelow=6pt,bodyfont=\normalfont]{boldhead}
+    \declaretheorem[style=boldhead,name=Theorem,numberwithin=section]{theorem}
+    \declaretheorem[style=boldhead,name=Lemma,sibling=theorem]{lemma}
+    \declaretheorem[style=boldhead,name=Definition,sibling=theorem]{definition}
+    \declaretheorem[style=boldhead,name=Proposition,sibling=theorem]{prop}
+    \declaretheorem[style=boldhead,name=Corollary,sibling=theorem]{corollary}
+    \declaretheorem[style=boldhead,name=Remark,sibling=theorem]{remark}
+    \declaretheorem[style=boldhead,name=Example,sibling=theorem]{example}
+    \declaretheorem[style=boldhead,name=Exercise,sibling=theorem]{exercise}
+    \declaretheorem[style=boldhead,name=Problem,sibling=theorem]{problem}
+\else\ifpaper
+    \declaretheoremstyle[spaceabove=6pt,spacebelow=6pt,bodyfont=\normalfont]{boldhead}
+    \declaretheorem[style=boldhead,name=Theorem,numberwithin=section]{theorem}
+    \declaretheorem[style=boldhead,name=Lemma,sibling=theorem]{lemma}
+    \declaretheorem[style=boldhead,name=Definition,sibling=theorem]{definition}
+    \declaretheorem[style=boldhead,name=Proposition,sibling=theorem]{prop}
+    \declaretheorem[style=boldhead,name=Corollary,sibling=theorem]{corollary}
+    \declaretheorem[style=boldhead,name=Remark,sibling=theorem]{remark}
+    \declaretheorem[style=boldhead,name=Example,sibling=theorem]{example}
+    \declaretheorem[style=boldhead,name=Exercise,sibling=theorem]{exercise}
+    \declaretheorem[style=boldhead,name=Problem,sibling=theorem]{problem}
+\fi
+\fi
+\fi
+\fi
+
