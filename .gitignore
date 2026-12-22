@@ -3,3 +3,4 @@
 *.fdb_latexmk
 *.toc
 *.aux
+*.out
