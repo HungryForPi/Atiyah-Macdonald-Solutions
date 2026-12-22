@@ -22,14 +22,13 @@
     Deduce that the sum of a nilpotent element and a unit is a unit.
 \end{problem}
 
-\begin{soln}
-    solution goes here
-\end{soln}
-
-\begin{problem} Let \(x\) be a nilpotent element of a ring \(A\). Show that \(1 + x\) is a unit of A. Deduce that the sum of a nilpotent element and a unit is a unit.
-\end{problem}
-
-\begin{soln}
+\begin{soln} Recall the geometric sum identity, which states that for any \(r \in A\), \begin{equation*}
+    1 + r + \cdots + r^{n-1} = \frac{1 - r^n}{1 - r} \qquad \implies \qquad (1 - r)(1 + r + \cdots + r^{n-1}) = 1 - r^n.
+\end{equation*}
+Since \(x\) is nilpotent, \(x^n = 0\) for some \(n > 0\). Letting \(r = -x\), we get that \begin{equation*}
+    (1 + x)\Big(1 - x + \cdots + (-1)^{n-1}r^{n-1}\Big) = 1 - (-x)^n = 1,
+\end{equation*}
+and hence \(1 + x\) is a unit. 
 \end{soln}
 
 
@@ -53,8 +52,7 @@
     \end{enumerate}
 \end{problem}
 
-\begin{soln}
-    
+\begin{soln} 
 \end{soln}
 
 \begin{problem}
@@ -72,8 +70,10 @@
     In a ring $A[x]$, the Jacobson radical is equal to the nilradical.
 \end{problem}
 
-\begin{soln}
-    
+\begin{soln} Let \(\mathfrak R\) denote the Jacobson radical and \(\mathfrak N\) the nilradical of \(A[x]\). Since every maximal ideal is prime, it follows that the intersection of all prime ideals of \(A[x]\) is contained in the intersection of all maximal ideals of \(A[x]\). Hence, we have the inclusion \(\mathfrak N \subset \mathfrak R\) (note that this inclusion holds for all rings, not just \(A[x]\)). Let us now prove the reverse inclusion. Take \begin{equation*}
+    f(x) = a_0 + a_1x + \cdots + a_nx^n \in \mathfrak R,
+\end{equation*}
+so \(1 - f(x)g(x)\) is a unit for all \(g(x) \in A[x]\). In particular, we have that \(1 - xf(x)\) is a unit in \(A[x]\). By \cref{prob:01-02}(a), this means that every nonconstant term of \(1 - xf(x)\) is nilpotent. Since the nonconstant terms of this polynomial are exactly \(a_0, a_1, \ldots, a_n\), by \cref{prob:01-02}(b), \(f(x)\) must be nilpotent. Thus \(f(x) \in \mathfrak N\), and we get \(\mathfrak R \subset \mathfrak N\). 
 \end{soln}
 
 \begin{problem}
@@ -105,6 +105,13 @@
     contains a nonzero idempotent.
     Prove that the nilradical and the Jacobson radical of $A$ are equal.
 \end{problem}
+
+\begin{soln} Let \(\mathfrak R\) be the Jacobson radical and \(\mathfrak N\) be the nilradical of \(A\). Recall (from the proof of \Cref{prob:01-04}) that \(\mathfrak N \subset \mathfrak R\), so we need only show the reverse inclusion. Let \(x \in \mathfrak R\) and suppose for the sake of contradiction that \(x \notin \mathfrak N\). Then \((x) \not\subseteq \mathfrak N\), and thus there exists some nonzero idempotent in \((x)\), which must necessarily have the form \(zx\) for some \(z \in A\). Since \(x\) is in the Jacobson radical, \(1 - xy\) is a unit for all \(y \in A\), and in particular, \(1 - zx\) is a unit. However, \begin{equation*}
+    (1 - zx)(zx) = zx - (zx)^2 = zx - zx = 0,
+\end{equation*}
+which cannot be if \(zx\) is nonzero and \(1 - zx\) a unit, giving us a contradiction. It follows that \(x \in \mathfrak N\), and the conclusion follows.
+\end{soln}
+
 
 \begin{problem}
     \label{prob:01-07}
