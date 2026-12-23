@@ -121,6 +121,9 @@ which cannot be if \(zx\) is nonzero and \(1 - zx\) a unit, giving us a contradi
     Show that every prime ideal in $A$ is maximal.
 \end{problem}
 
+\begin{soln} Let \(\mathfrak p \subseteq A\) be a prime ideal, and let \(x \in A\) such that \(x\) is not in \(\mathfrak p\). Letting \(\overline x\) denote the image of \(x\) in \(A/\mathfrak p\), we note that this means \(\overline x \neq 0\). Now let \(n > 1\) such that \(x^n = x\), and thus \(\overline x(\overline x^{n-1} - 1) = 0\) in \(A/\mathfrak p\). Since \(\mathfrak p\) is prime, \(A/\mathfrak p\) is an Integral Domain, and as \(\overline x \neq 0\), it follows that \(\overline x^{n-1} = 1\) in \(A/\mathfrak p\). So \(x^n = 1 + y\) for some \(y \in \mathfrak p\), and hence the ideal \(\mathfrak p + (x)\) equals the ideal \((1)\). As this holds for all \(x\) not in \(\mathfrak p\), there is no proper ideal containing \(\mathfrak p\) properly, making our ideal maximal.
+\end{soln}
+
 \begin{problem}
     \label{prob:01-08}
     Let $A$ be a nonzero ring.
@@ -128,12 +131,26 @@ which cannot be if \(zx\) is nonzero and \(1 - zx\) a unit, giving us a contradi
     has minimal elements with respect to inclusion.
 \end{problem}
 
+\begin{soln} Let \(\Sigma\) be the set of all prime ideals of \(A\), and since each nonzero ring has a maximal (hence prime) ideal, this set is nonempty. Consider now the dual of the partial order on \(\Sigma\) induced by inclusion. That is, we construct the order \(\preceq\) on \(\Sigma\) defined by \(\mathfrak p \preceq \mathfrak q\) if \(\mathfrak q \subseteq \mathfrak p\). Suppose we have a chain \(\mathfrak p_i \in \Sigma\) with respect to this order, that is, \begin{equation*}
+    \mathfrak p_1 \preceq \mathfrak p_2 \preceq \cdots \qquad \text{i.e.} \qquad \mathfrak p_1 \supseteq \mathfrak p_2 \supseteq \cdots.
+\end{equation*}
+We now define \(\mathfrak p = \bigcap_{i=1}^\infty \mathfrak p_i\), and note that this is an ideal of \(A\). If \(x, y \in A\) such that neither \(x\) nor \(y\) are in \(\mathfrak p\), then \(x \notin \mathfrak p_n\) and \(y \notin \mathfrak p_m\) for some \(n, m > 0\). Letting \(k = \max\{n, m\}\), we note that \(\mathfrak p_n, \mathfrak p_m \supseteq \mathfrak p_k\), and hence \(x, y \neq \mathfrak p_k\). Since \(\mathfrak p_k\) is a prime ideal, it follows that \(xy \notin \mathfrak p_k\), and hence \(xy \notin \mathfrak p\). As such \(\mathfrak p\) is a prime ideal, and hence an upper bound for the chain. We now apply Zorn's lemma and conclude that the collection \(\Sigma\) has a maximal element with resepct to \(\preceq\), that is, a minimal element with resepct to inclusion.
+\end{soln}
+
+
 \begin{problem}
     \label{prob:01-09}
     Let $\mathfrak a$ be a proper ideal of a ring $A$.
     Show that $\mathfrak a = r(\mathfrak a)$
     if and only if $\mathfrak a$ is an intersection of prime ideals.
 \end{problem}
+
+\begin{soln} Suppose first that \(\mathfrak a = r(\mathfrak a)\). Since \(r(\mathfrak a)\) equals the intersection of all the prime ideals containing \(\mathfrak a\), it follows that \(\mathfrak a\) is an intersection of prime ideals. Now suppose the converse, that \(\{\mathfrak q_\alpha\}\) is some collection of prime ideals and \(\mathfrak a = \bigcap_\alpha \mathfrak q_\alpha\). Letting \(\{\mathfrak p_\beta\}\) be the collection of prime ideals containing \(\mathfrak a\), we have \(\{\mathfrak p_\beta\} \subseteq \{\mathfrak q_\alpha\}\), and thus \begin{equation*}
+    r(\mathfrak a) = \bigcap_\beta \mathfrak p_\beta \subseteq \bigcap_{\alpha} \mathfrak q_\alpha = \mathfrak a.
+\end{equation*}
+Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = r(\mathfrak a)\).
+\end{soln}
+
 
 \begin{problem}
     \label{prob:01-10}
@@ -145,6 +162,14 @@ which cannot be if \(zx\) is nonzero and \(1 - zx\) a unit, giving us a contradi
 	\ii $A/\mathfrak N$ is a field.
     \end{enumerate}
 \end{problem}
+
+\begin{soln} \underbar{(i) \(\implies\) (ii):} Since \(A\) has exactly one prime ideal, this ideal must also be maximal. Since the nilradical of \(A\) is the intersection of all prime ideals, it follows that \(\mathfrak N\) must equal this singular prime (and maximal) ideal. Now let \(x \in A\). If \(x\) is a unit, we are done. Otherwise, \(x\) is contained in some maximal ideal, which must necessarily be \(\mathfrak N\), and hence \(x\) must be nilpotent. \medskip
+
+\noindent\underbar{(ii) \(\implies\) (iii):} The condition that every element is either a unit or nilpotent means that all elements not in \(\mathfrak N\) are units. By Proposition 1.6(a), \(\mathfrak N\) must then be a maximal ideal, and thus \(A/\mathfrak N\) is a field. \medskip
+
+\noindent\underbar{(iii) \(\implies\) (i):} Since \(A/\mathfrak N\) is a field, \(\mathfrak N\) must be a maximal ideal. Given any prime ideal \(\mathfrak p \subset A\), we note that \(\mathfrak N \subset \mathfrak p\), and by maximality of \(\mathfrak N\), we get that \(\mathfrak p = \mathfrak N\). Thus \(A\) has a singular prime ideal, which is \(\mathfrak N\).
+\end{soln}
+
 
 \begin{problem}
     \label{prob:01-11}
@@ -158,10 +183,30 @@ which cannot be if \(zx\) is nonzero and \(1 - zx\) a unit, giving us a contradi
     \end{enumerate}
 \end{problem}
 
+\begin{soln} \begin{enumerate}[(i)]
+    \item Note that \(-1 = (-1)^2 = 1\), and hence \(2 = 1 + 1 = 1 - 1 = 0\), so \(2x = 0x = 0\).
+    \item The fact that \(\mathfrak p\) is maximal follows from \Cref{prob:01-07}. Alternatively, let \(x \in A\), and let \(\overline x\) be the image of \(x\) in \(A/\mathfrak p\). Then \begin{equation*}
+        \overline x^2 = \overline x \qquad \implies \qquad \overline x(\overline x - 1) = 0,
+    \end{equation*}
+    and since \(A/\mathfrak p\) is an Integral Domain, this means that either \(\overline x = 0\) or \(\overline x = 1\). Thus \(A/\mathfrak p\) has only two elements, and is a field, making \(\mathfrak p\) maximal.
+    \item We will prove that every ideal generated by \(n\) elements is principal, and we will do this by induction on \(n\). Clearly this holds for \(n = 1\), so suppose \(n > 1\) and that the statement is true for ideals with \(n-1\) generators. Let \((x_1, \ldots, x_n)\) be our ideal, and note that, by the inductive hypothesis, \begin{equation*}
+        (x_1, \ldots, x_n) = (x_1) + (x_2, \ldots, x_n) = (x_1) + (y) = (x_1, y)
+    \end{equation*}
+    for some \(y \in A\). Since \(x_1 + y \in (x_1, y)\), we have \((x_1 + y) \subseteq (x_1, y)\). However, we also have \((x_1 - y)(x_1 + y) = x_1^2 - y^2 = x_1 - y \in (x_1 + y)\). Thus \begin{equation*}
+        x_1 = (x_1 + y) - (x_1 - y) \qquad \text{and} \qquad y = (x_1 + y) - (x_1 - y)
+    \end{equation*}
+    are both in the ideal \((x_1 + y)\), giving us \((x_1, y) = (x_1 + y)\). Thus our ideal of \(n\) generators is principal, concluding the proof.
+\end{enumerate}
+\end{soln}
+
+
 \begin{problem}
     \label{prob:01-12}
     A local ring contains no idempotents besides $0$ and $1$.
 \end{problem}
+
+\begin{soln} Let \(e \in A\) be a idempotent element that is not \(0\) or \(1\), and let \(\mathfrak m\) be the only maximal ideal of \(A\). Since \(e \neq 1\), we have that \(1 - e \neq 0\), and since \((1 - e)e = e - e^2 = e-e = 0\), it follows that both \(e\) and \(1-e\) cannot be a unit. Hence, they both must be contained in the only maximal ideal \(\mathfrak m\) of \(A\). But this means that \(e + (1 - e) = 1 \in \mathfrak m\), which is a contradiction. Thus the only idempotents of \(A\) are \(0\) and \(1\).
+\end{soln}
 
 
 \subsection{Construction of an algebraic closure of a field, due to E.~Artin}
