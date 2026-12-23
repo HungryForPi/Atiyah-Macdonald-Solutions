@@ -4,6 +4,7 @@
 
 \newcommand{\Spec}{\operatorname{Spec}}
 \newcommand{\Max}{\operatorname{Max}}
+\newcommand{\mf}[1]{\mathfrak{#1}}
 
 \title{Solutions to \emph{Commutative Algebra}}
 \author{Aditya, Ethan, Sahib}
@@ -42,8 +43,8 @@ and hence \(1 + x\) is a unit. Let \(u \in A\) be a unit, and \(v \in A\) such t
     \begin{enumerate}[(i)]
 	\ii $f$ is a unit in $A[x]$ if and only if
 	$a_0$ is a unit in $A$ and $a_1$, \dots, $a_n$ are nilpotent.
-	\ii $f$ is nilpotent if and only if $a_0$, $a_1$, \dots, $a_n$
-	are nilpotent.
+	\ii $f$ is nilpotent if and only if
+	$a_0$, $a_1$, \dots, $a_n$ are nilpotent.
 	\ii $f$ is a zero divisor if and only if
 	there exists $a\in A-\{0\}$ such that $af = 0$.
 	\ii $f$ is said to be \vocab{primitive} if
@@ -251,7 +252,24 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 \end{problem}
 
 \begin{soln}
-    \todo{sol 1.14}
+    The existence of maximal elements of $\Sigma$
+    is an obvious consequence of Zorn's lemma,
+    since any increasing chain of elements of $\Sigma$
+    is bounded above by the union of the ideals in the chain
+    (which of course can only contain zero divisors).
+
+    Let $\mf p$ be a maximal element of $\Sigma$.
+    Let $x\in A$ and $y\in A-\mf p$ such that $xy\in\mf p$.
+    Since $\mf p$ only contains zero divisors,
+    $xy$ is a zero divisor. For any $a\in A$ and $p\in P$,
+    $ax + p$ is then a zero divisor because
+    \begin{equation*}
+        y(ax + p) = a(xy) + yp \in \mf p
+    \end{equation*}
+    implies that $y(ax + p)$ is a zero divisor.
+    Therefore, $(x) + \mf p$ is an ideal consisting of zero divisors
+    which contains $\mf p$, so $x\in\mf p$ by maximality of $\mf p$,
+    which means that $\mf p$ is prime.
 \end{soln}
 
 \subsection{The prime spectrum of a ring}
@@ -564,9 +582,13 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 \subsection{Affine algebraic varieties}
 
 
-\begin{problem} \label{prob:01-27} Let \(k\) be an algebraically closed
-    field and let \begin{equation*} f_\alpha(t_1, \ldots, t_n) = 0
-    \end{equation*} be a set of polynomial equations in \(n\) variables
+\begin{problem} \label{prob:01-27}
+    Let \(k\) be an algebraically closed
+    field and let
+    \begin{equation*}
+	f_\alpha(t_1, \ldots, t_n) = 0
+    \end{equation*}
+    be a set of polynomial equations in \(n\) variables
     with coefficients in \(k\). The set \(X\) of all points \(x = (x_1,
     \ldots, x_n) \in k^n\) which satisfy these equations is an
     \vocab{affine algebraic variety}.
@@ -574,8 +596,11 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
     Consider the set of all polynomials \(g \in k[t_1, \ldots, t_n]\) with
     the property that \(g(x) = 0\) for all \(x \in X\). This set is an
     ideal \(I(X)\) in the polynomial ring, and is called the \vocab{ideal
-    of the variety \(X\)}. The quotient ring \begin{equation*} P(X) =
-    \frac{k[t_1, \ldots, t_n]}{I(X)} \end{equation*} is the ring of
+    of the variety \(X\)}. The quotient ring
+    \begin{equation*}
+	P(X) = k[t_1,\dots,t_n]/I(X)
+    \end{equation*}
+    is the ring of
     polynomial functions on \(X\), because two polynomials \(g, h\)
     define the same polynomial function on \(X\) if and only if \(g -
     h\) vanishes at every point of \(X\), that is, if and only if \(g -
@@ -626,6 +651,9 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 \begin{soln}
     \todo{sol 1.28}
 \end{soln}
+
+\newpage
+\listoftodos
 
 
 
