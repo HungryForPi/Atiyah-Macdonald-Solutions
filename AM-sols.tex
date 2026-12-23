@@ -55,7 +55,8 @@ and hence \(1 + x\) is a unit. Let \(u \in A\) be a unit, and \(v \in A\) such t
 \end{problem}
 
 \begin{soln} 
-    \textit{(i)}. $(\implies)$: Suppose $f$ is a unit in $A[x]$. Then, there exists $g = \sum_{i=0}^m b_i x^i \in A[x]$ such that
+    \begin{enumerate}[(i)]
+    \ii $(\implies)$: Suppose $f$ is a unit in $A[x]$. Then, there exists $g = \sum_{i=0}^m b_i x^i \in A[x]$ such that
     $fg = 1$. Then $a_0 b_0 = 1$, so $a_0$ is a unit in $A$.
 
     If $\mathfrak{p} \subset A$ is any prime ideal, then $(A/\mathfrak{p})[x]$ is an integral domain.
@@ -71,7 +72,7 @@ and hence \(1 + x\) is a unit. Let \(u \in A\) be a unit, and \(v \in A\) such t
     $(\impliedby)$: From (ii), $a_1 x + \cdots + a_n x^n$ is nilpotent, and $f$ is the sum of a unit and a nilpotent element.
     Hence by $\Cref{prob:01-01}$, $f$ is a unit.
 
-    \textit{(ii)}. Let $i: A \to A[x]$ be the inclusion map.
+    \ii Let $i: A \to A[x]$ be the inclusion map.
     The statement is equivalent to showing that $\mathfrak{N}_A^e = \mathfrak{N}_{A[x]}$, as $A[x]\mathfrak{N}_A$ consists of polynomials with coefficients in $\mathfrak{N}_A$.
     Clearly $\mathfrak{N}_A^e \subseteq \mathfrak{N}_{A[x]}$, as
     \[
@@ -82,7 +83,7 @@ and hence \(1 + x\) is a unit. Let \(u \in A\) be a unit, and \(v \in A\) such t
     it has no nonzero nilpotent elements. Thus $\phi(f) = \overline{0}$, which means that $a_i \in \mathfrak{p}$ for $i = 0, 1,\dots, n$.
     As $\mathfrak{p}$ was taken arbitrarily, it follows that $a_i \in \mathfrak{N}_A$ for $i = 0, 1, \dots, n$. Hence $f \in \mathfrak{N}_A^e$, so $\mathfrak{N}_{A}^e = \mathfrak{N}_{A[x]}$.
 
-    \textit{(iii)}. Suppose $f$ is a zero divisor. Let $g = b_0 + b_1 x + \cdots + b_m x^m$ be a polynomial of minimal degree such that $fg = 0$. Expanding along the $n+m$-th term,
+    \ii Suppose $f$ is a zero divisor. Let $g = b_0 + b_1 x + \cdots + b_m x^m$ be a polynomial of minimal degree such that $fg = 0$. Expanding along the $n+m$-th term,
     we conclude that $a_nb_m = 0$, and therefore $a_n g = 0$ by the minimality of $g$.
 
     In general, assume $0 < r \leq n$ and $a_{n-s} g = 0$ for all $0 \leq s < r$. The $n+m-r$-th coefficient of $fg$ is given by
@@ -95,7 +96,7 @@ and hence \(1 + x\) is a unit. Let \(u \in A\) be a unit, and \(v \in A\) such t
     gives $af = 0$, as desired.
     The converse holds trivially.
 
-    \textit{(iv)}. $(\implies)$: Without loss of generality, assume $f$ is not primitive, so that $I = (a_0,a_1,\dots,a_n) \subsetneq (1)$.
+    \ii $(\implies)$: Without loss of generality, assume $f$ is not primitive, and write $I = (a_0,a_1,\dots,a_n) \subsetneq (1)$.
     The product $fg$ can be written as
     \[
         fg = \sum_{k=0}^{n+m} c_k x^k \qquad \text{with} \qquad c_k = \sum_{i+j=k} a_{i}b_{j}
@@ -109,6 +110,7 @@ and hence \(1 + x\) is a unit. Let \(u \in A\) be a unit, and \(v \in A\) such t
     Passing to $(A/\mathfrak{m})[x]$, which is an integral domain as $A/\mathfrak{m}$ is a field, we have that $\overline{fg} = \overline{0}$
     and therefore either $\overline{f} = \overline{0}$ or $\overline{g} = \overline{0}$.
     Hence either $f$ or $g$ has coefficients in $\mathfrak{m} \subsetneq (1)$, with which it follows that one of $f$ and $g$ must not be primitive.
+    \end{enumerate}
 \end{soln}
 
 \begin{problem}
