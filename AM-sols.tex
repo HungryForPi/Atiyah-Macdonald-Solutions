@@ -131,10 +131,9 @@ which cannot be if \(zx\) is nonzero and \(1 - zx\) a unit, giving us a contradi
     has minimal elements with respect to inclusion.
 \end{problem}
 
-\begin{soln} Let \(\Sigma\) be the set of all prime ideals of \(A\), and since each nonzero ring has a maximal (hence prime) ideal, this set is nonempty. Consider now the dual of the partial order on \(\Sigma\) induced by inclusion. That is, we construct the order \(\preceq\) on \(\Sigma\) defined by \(\mathfrak p \preceq \mathfrak q\) if \(\mathfrak q \subseteq \mathfrak p\). Suppose we have a chain \(\mathfrak p_i \in \Sigma\) with respect to this order, that is, \begin{equation*}
-    \mathfrak p_1 \preceq \mathfrak p_2 \preceq \cdots \qquad \text{i.e.} \qquad \mathfrak p_1 \supseteq \mathfrak p_2 \supseteq \cdots.
-\end{equation*}
-We now define \(\mathfrak p = \bigcap_{i=1}^\infty \mathfrak p_i\), and note that this is an ideal of \(A\). If \(x, y \in A\) such that neither \(x\) nor \(y\) are in \(\mathfrak p\), then \(x \notin \mathfrak p_n\) and \(y \notin \mathfrak p_m\) for some \(n, m > 0\). Letting \(k = \max\{n, m\}\), we note that \(\mathfrak p_n, \mathfrak p_m \supseteq \mathfrak p_k\), and hence \(x, y \neq \mathfrak p_k\). Since \(\mathfrak p_k\) is a prime ideal, it follows that \(xy \notin \mathfrak p_k\), and hence \(xy \notin \mathfrak p\). As such \(\mathfrak p\) is a prime ideal, and hence an upper bound for the chain. We now apply Zorn's lemma and conclude that the collection \(\Sigma\) has a maximal element with resepct to \(\preceq\), that is, a minimal element with resepct to inclusion.
+\begin{soln} Let \(\Sigma\) be the set of all prime ideals of \(A\), and since each nonzero ring has a maximal (hence prime) ideal, this set is nonempty. Consider now the dual of the partial order on \(\Sigma\) induced by inclusion. That is, we construct the order \(\preceq\) on \(\Sigma\) defined by \(\mathfrak p \preceq \mathfrak q\) if \(\mathfrak q \subseteq \mathfrak p\). Suppose we have a chain \(\{\mathfrak p_\alpha\} \subseteq \Sigma\) with respect to this order.
+
+We now define \(\mathfrak p = \bigcap_\alpha \mathfrak p_\alpha\), and note that this is an ideal of \(A\). If \(x, y \in A\) such that neither \(x\) nor \(y\) are in \(\mathfrak p\), then \(x \notin \mathfrak p_\beta\) and \(y \notin \mathfrak p_\gamma\) for some \(\beta\) and \(\gamma\). Without loss of generality, suppose that \(\mathfrak p_\beta \supseteq \mathfrak p_\gamma\), and hence \(x, y \notin \mathfrak p_\gamma\). Since \(\mathfrak p_\gamma\) is a prime ideal, it follows that \(xy \notin \mathfrak p_\gamma\), and hence \(xy \notin \mathfrak p\). As such \(\mathfrak p\) is a prime ideal, and hence an upper bound for the chain. We now apply Zorn's lemma and conclude that the collection \(\Sigma\) has a maximal element with resepct to \(\preceq\), that is, a minimal element with resepct to inclusion.
 \end{soln}
 
 
@@ -163,11 +162,11 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
     \end{enumerate}
 \end{problem}
 
-\begin{soln} \underbar{(i) \(\implies\) (ii):} Since \(A\) has exactly one prime ideal, this ideal must also be maximal. Since the nilradical of \(A\) is the intersection of all prime ideals, it follows that \(\mathfrak N\) must equal this singular prime (and maximal) ideal. Now let \(x \in A\). If \(x\) is a unit, we are done. Otherwise, \(x\) is contained in some maximal ideal, which must necessarily be \(\mathfrak N\), and hence \(x\) must be nilpotent. \medskip
+\begin{soln} \textit{(i) \(\implies\) (ii).}\quad Since \(A\) has exactly one prime ideal, this ideal must also be maximal. Since the nilradical of \(A\) is the intersection of all prime ideals, it follows that \(\mathfrak N\) must equal this singular prime (and maximal) ideal. Now let \(x \in A\). If \(x\) is a unit, we are done. Otherwise, \(x\) is contained in some maximal ideal, which must necessarily be \(\mathfrak N\), and hence \(x\) must be nilpotent. \medskip
 
-\noindent\underbar{(ii) \(\implies\) (iii):} The condition that every element is either a unit or nilpotent means that all elements not in \(\mathfrak N\) are units. By Proposition 1.6(a), \(\mathfrak N\) must then be a maximal ideal, and thus \(A/\mathfrak N\) is a field. \medskip
+\noindent\textit{(ii) \(\implies\) (iii).}\quad The condition that every element is either a unit or nilpotent means that all elements not in \(\mathfrak N\) are units. By Proposition 1.6(a), \(\mathfrak N\) must then be a maximal ideal, and thus \(A/\mathfrak N\) is a field. \medskip
 
-\noindent\underbar{(iii) \(\implies\) (i):} Since \(A/\mathfrak N\) is a field, \(\mathfrak N\) must be a maximal ideal. Given any prime ideal \(\mathfrak p \subset A\), we note that \(\mathfrak N \subset \mathfrak p\), and by maximality of \(\mathfrak N\), we get that \(\mathfrak p = \mathfrak N\). Thus \(A\) has a singular prime ideal, which is \(\mathfrak N\).
+\noindent\textit{(iii) \(\implies\) (i).}\quad Since \(A/\mathfrak N\) is a field, \(\mathfrak N\) must be a maximal ideal. Given any prime ideal \(\mathfrak p \subset A\), we note that \(\mathfrak N \subset \mathfrak p\), and by maximality of \(\mathfrak N\), we get that \(\mathfrak p = \mathfrak N\). Thus \(A\) has a singular prime ideal, which is \(\mathfrak N\).
 \end{soln}
 
 
@@ -380,7 +379,7 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 \begin{problem}
     \label{prob:01-22}
     Let $A = \prod_{i=1}^n A_i$ be the direct product of rings $A_i$.
-    Show that $\Spec(A)$ is the disjoint union of oepn
+    Show that $\Spec(A)$ is the disjoint union of open
     (and closed) subspaces $X_i$, where $X_i$ is
     canonically homeomorphic with $\Spec(A_i)$.
 
@@ -398,7 +397,7 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 
 \begin{problem}
     \label{prob:01-23}
-    Let $A$ be a Boolean ring (\Cref{prob:01-11}), and let $X = \Spec(A)$.
+    Let $A$ be a Boolean ring (\Cref{prob:01-11}), and let $X = \Spec(A)$. \begin{enumerate}[(i)]
     \ii For each $f\in A$, the set $X_f$ (\Cref{prob:01-17})
     is both open and closed in $X$.
     \ii Let $f_1,\dots,f_n\in A$. Show that
@@ -407,6 +406,7 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
     \ii The sets $X_f$ are the only subsets of $X$
     which are both open and closed.
     \ii $X$ is a compact Hausdorff space.
+    \end{enumerate}
 \end{problem}
 
 \begin{problem}
