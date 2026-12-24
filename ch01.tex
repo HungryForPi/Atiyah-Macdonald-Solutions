@@ -1,0 +1,834 @@
+\section{Chapter 1}
+
+\begin{problem}
+    \label{prob:01-01}
+    Let $x$ be a nilpotent element of a ring $A$.
+    Show that $1+x$ is a unit of $A$.
+    Deduce that the sum of a nilpotent element and a unit is a unit.
+\end{problem}
+
+\begin{soln}
+    Recall the geometric sum identity, which states that for any \(r \in A\),
+    \begin{equation*}
+	(1 - r)(1 + r + \cdots + r^{n-1}) = 1 - r^n.
+    \end{equation*}
+    Since \(x\) is nilpotent, \(x^n = 0\) for some \(n > 0\). Letting \(r = -x\), we get that \begin{equation*}
+	(1 + x)\Big(1 - x + \cdots + (-1)^{n-1}r^{n-1}\Big) = 1 - (-x)^n = 1,
+    \end{equation*}
+    and hence \(1 + x\) is a unit. Let \(u \in A\) be a unit, and \(v \in A\) such that \(uv = 1\). Then \(vx\) is nilpotent, and thus \(u + x = u(1 + vx)\) is a product of units, and thus a unit in \(A\).
+\end{soln}
+
+
+\begin{problem}
+    \label{prob:01-02}
+    Let $A$ be a ring and let $A[x]$ be the ring of polynomials
+    in an indeterminate $x$, with coefficients in $A$.
+    Let $f = a_0 + a_1x + \cdots + a_nx^n\in A[x]$.
+    Prove that
+    \begin{enumerate}[(i)]
+	\ii $f$ is a unit in $A[x]$ if and only if
+	$a_0$ is a unit in $A$ and $a_1$, \dots, $a_n$ are nilpotent.
+	\ii $f$ is nilpotent if and only if
+	$a_0$, $a_1$, \dots, $a_n$ are nilpotent.
+	\ii $f$ is a zero divisor if and only if
+	there exists $a\in A-\{0\}$ such that $af = 0$.
+	\ii $f$ is said to be \vocab{primitive} if
+	$(a_0,a_1,\dots,a_n)=(1)$.
+	Prove that if $f,g\in A[x]$, then $fg$ is primitive
+	if and only if $f$ and $g$ are primitive.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln} 
+    \begin{enumerate}[(i)]
+    \ii $(\implies)$: Suppose $f$ is a unit in $A[x]$. Then, there exists $g = \sum_{i=0}^m b_i x^i \in A[x]$ such that
+    $fg = 1$. Then $a_0 b_0 = 1$, so $a_0$ is a unit in $A$.
+
+    If $\mathfrak{p} \subset A$ is any prime ideal, then $(A/\mathfrak{p})[x]$ is an integral domain.
+    Let $\phi: A[x]\to (A/\mathfrak{p})[x]$ be the ring homomorphism reducing coefficients modulo $\mathfrak{p}$.
+    Then $\phi(f)\phi(g) = \overline{1}$, and
+    \[
+        0 = \deg{\phi(f)\phi(g)} = \deg{\phi(f)} + \deg{\phi(g)}
+    \]
+    as $(A/\mathfrak{p})[x]$ is an integral domain.
+    Thus $\deg{\phi(f)} = 0$, which means that $a_i \in \mathfrak{p}$ for $i = 1,\dots,n$. 
+    As $\mathfrak{p}$ was taken arbitrarily, it follows that $a_i \in \mathfrak{N}_A$ for $i = 1, \dots, n$.
+
+    $(\impliedby)$: From (ii), $a_1 x + \cdots + a_n x^n$ is nilpotent, and $f$ is the sum of a unit and a nilpotent element.
+    Hence by $\Cref{prob:01-01}$, $f$ is a unit.
+
+    \ii Let $i: A \to A[x]$ be the inclusion map.
+    The statement is equivalent to showing that $\mathfrak{N}_A^e = \mathfrak{N}_{A[x]}$, as $A[x]\mathfrak{N}_A$ consists of polynomials with coefficients in $\mathfrak{N}_A$.
+    Clearly $\mathfrak{N}_A^e \subseteq \mathfrak{N}_{A[x]}$, as
+    \[
+        i(\mathfrak{N}_A) \subseteq \mathfrak{N}_{A[x]} \implies \mathfrak{N}_A^e \subseteq \mathfrak{N}_{A[x]}.
+    \]
+    Suppose $f \in \mathfrak{N}_{A[x]}$. If $\mathfrak{p} \subset A$ is any prime ideal, then $(A/\mathfrak{p})[x]$ is an integral domain.
+    Let $\phi: A[x]\to (A/\mathfrak{p})[x]$ be the ring homomorphism reducing coefficients modulo $\mathfrak{p}$. As $(A/\mathfrak{p})[x]$ is an integral domain,
+    it has no nonzero nilpotent elements. Thus $\phi(f) = \overline{0}$, which means that $a_i \in \mathfrak{p}$ for $i = 0, 1,\dots, n$.
+    As $\mathfrak{p}$ was taken arbitrarily, it follows that $a_i \in \mathfrak{N}_A$ for $i = 0, 1, \dots, n$. Hence $f \in \mathfrak{N}_A^e$, so $\mathfrak{N}_{A}^e = \mathfrak{N}_{A[x]}$.
+
+    \ii Suppose $f$ is a zero divisor. Let $g = b_0 + b_1 x + \cdots + b_m x^m$ be a polynomial of minimal degree such that $fg = 0$. Expanding along the $n+m$-th term,
+    we conclude that $a_nb_m = 0$, and therefore $a_n g = 0$ by the minimality of $g$.
+
+    In general, assume $0 < r \leq n$ and $a_{n-s} g = 0$ for all $0 \leq s < r$. The $n+m-r$-th coefficient of $fg$ is given by
+    \[
+        \sum_{i=0}^r a_{n-r+i}b_{m-i} = a_{n-r}b_m \quad \text{as} \quad a_{n-r+i}b_{m-i} = 0 \text{ for } i \geq 1
+    \]
+    and $fg = 0$ implies that $a_{n-r} b_m = 0$. It follows that $a_{n-r} g = 0$ by minimality.
+
+    Continuing in this fashion, we are able to conclude that $a_{n-r} b_m = 0$ for all $0 \leq r \leq n$, which means that choosing $a = b_m \in A - \{0\}$
+    gives $af = 0$, as desired.
+    The converse holds trivially.
+
+    \ii $(\implies)$: Without loss of generality, assume $f$ is not primitive, and write $I = (a_0,a_1,\dots,a_n) \subsetneq (1)$.
+    The product $fg$ can be written as
+    \[
+        fg = \sum_{k=0}^{n+m} c_k x^k \qquad \text{with} \qquad c_k = \sum_{i+j=k} a_{i}b_{j}
+    \]
+    and therefore $c_k \in I$ for $k = 0,1,\dots,n+m$ as it is a linear combination of elements in $I$.
+    Hence $(c_0,c_1,\dots,c_{n+m}) \subseteq I \subsetneq (1)$, so $fg$ is not primitive.
+
+    $(\impliedby)$: Suppose $fg$ is not primitive. Let $I = (c_0, c_1,\dots,c_{n+m}) \subsetneq (1)$,
+    and let $\mathfrak{m} \subset A$ be a maximal ideal containing $I$.
+
+    Passing to $(A/\mathfrak{m})[x]$, which is an integral domain as $A/\mathfrak{m}$ is a field, we have that $\overline{fg} = \overline{0}$
+    and therefore either $\overline{f} = \overline{0}$ or $\overline{g} = \overline{0}$.
+    Hence either $f$ or $g$ has coefficients in $\mathfrak{m} \subsetneq (1)$, with which it follows that one of $f$ and $g$ must not be primitive.
+    \end{enumerate}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-03}
+    Generalize the results of \Cref{prob:01-02}
+    to a polynomial ring $A[x_1,\dots,x_r]$ in several indeterminates.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.3}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-04}
+    In a ring $A[x]$, the Jacobson radical is equal to the nilradical.
+\end{problem}
+
+\begin{soln} Let \(\mathfrak R\) denote the Jacobson radical and \(\mathfrak N\) the nilradical of \(A[x]\). Since every maximal ideal is prime, it follows that the intersection of all prime ideals of \(A[x]\) is contained in the intersection of all maximal ideals of \(A[x]\). Hence, we have the inclusion \(\mathfrak N \subset \mathfrak R\) (note that this inclusion holds for all rings, not just \(A[x]\)). Let us now prove the reverse inclusion. Take \begin{equation*}
+    f(x) = a_0 + a_1x + \cdots + a_nx^n \in \mathfrak R,
+\end{equation*}
+so \(1 - f(x)g(x)\) is a unit for all \(g(x) \in A[x]\). In particular, we have that \(1 - xf(x)\) is a unit in \(A[x]\). By \Cref{prob:01-02}(i), this means that every nonconstant term of \(1 - xf(x)\) is nilpotent. Since the nonconstant terms of this polynomial are exactly \(a_0, a_1, \ldots, a_n\), by \Cref{prob:01-02}(ii), \(f(x)\) must be nilpotent. Thus \(f(x) \in \mathfrak N\), and we get \(\mathfrak R \subset \mathfrak N\). 
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-05}
+    Let $A$ be a ring and let $A[[x]]$ be the ring
+    of formal power series $f = \sum_{n=0}^\infty a_nx^n$
+    with coefficients in $A$. Show that
+    \begin{enumerate}[(i)]
+	\ii $f$ is a unit in $A[[x]]$ if and only if $a_0$ is a unit in $A$.
+	\ii If $f$ is nilpotent, then $a_n$ is nilpotent
+	for all $n\ge 0$. Is the converse true?
+	\ii $f$ belongs to the Jacobson radical of $A[[x]]$
+	if and only if $a_0$ belongs to the Jacobson radical of $A$.
+	\ii The contraction of a maximal ideal $\mathfrak m$
+	of $A[[x]]$ is a maximal ideal of $A$,
+	and $\mathfrak m$ is generated by $\mathfrak m^c$ and $x$.
+	\ii Every prime ideal is the contraction of a prime ideal
+	of $A[[x]]$.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.5}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-06}
+    A ring $A$ is such that every ideal not contained in the nilradical
+    contains a nonzero idempotent.
+    Prove that the nilradical and the Jacobson radical of $A$ are equal.
+\end{problem}
+
+\begin{soln} Let \(\mathfrak R\) be the Jacobson radical and \(\mathfrak N\) be the nilradical of \(A\). Recall (from the proof of \Cref{prob:01-04}) that \(\mathfrak N \subset \mathfrak R\), so we need only show the reverse inclusion. Let \(x \in \mathfrak R\) and suppose for the sake of contradiction that \(x \notin \mathfrak N\). Then \((x) \not\subseteq \mathfrak N\), and thus there exists some nonzero idempotent in \((x)\), which must necessarily have the form \(zx\) for some \(z \in A\). Since \(x\) is in the Jacobson radical, \(1 - xy\) is a unit for all \(y \in A\), and in particular, \(1 - zx\) is a unit. However, \begin{equation*}
+    (1 - zx)(zx) = zx - (zx)^2 = zx - zx = 0,
+\end{equation*}
+which cannot be if \(zx\) is nonzero and \(1 - zx\) a unit, giving us a contradiction. It follows that \(x \in \mathfrak N\), and the conclusion follows.
+\end{soln}
+
+
+\begin{problem}
+    \label{prob:01-07}
+    Let $A$ be a ring in which every element $x$ satisfies
+    $x^n = x$ for some $n > 1$ (depending on $x$).
+    Show that every prime ideal in $A$ is maximal.
+\end{problem}
+
+\begin{soln} Let \(\mathfrak p \subseteq A\) be a prime ideal, and let \(x \in A\) such that \(x\) is not in \(\mathfrak p\). Letting \(\overline x\) denote the image of \(x\) in \(A/\mathfrak p\), we note that this means \(\overline x \neq 0\). Now let \(n > 1\) such that \(x^n = x\), and thus \(\overline x(\overline x^{n-1} - 1) = 0\) in \(A/\mathfrak p\). Since \(\mathfrak p\) is prime, \(A/\mathfrak p\) is an integral domain, and as \(\overline x \neq 0\), it follows that \(\overline x^{n-1} = 1\) in \(A/\mathfrak p\). So \(x^n = 1 + y\) for some \(y \in \mathfrak p\), and hence the ideal \(\mathfrak p + (x)\) equals the ideal \((1)\). As this holds for all \(x\) not in \(\mathfrak p\), there is no proper ideal containing \(\mathfrak p\) properly, making our ideal maximal.
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-08}
+    Let $A$ be a nonzero ring.
+    Show that the set of prime ideals of $A$
+    has minimal elements with respect to inclusion.
+\end{problem}
+
+\begin{soln} Let \(\Sigma\) be the set of all prime ideals of \(A\), and since each nonzero ring has a maximal (hence prime) ideal, this set is nonempty. Consider now the dual of the partial order on \(\Sigma\) induced by inclusion. That is, we construct the order \(\preceq\) on \(\Sigma\) defined by \(\mathfrak p \preceq \mathfrak q\) if \(\mathfrak q \subseteq \mathfrak p\). Suppose we have a chain \(\{\mathfrak p_\alpha\} \subseteq \Sigma\) with respect to this order.
+
+We now define \(\mathfrak p = \bigcap_\alpha \mathfrak p_\alpha\), and note that this is an ideal of \(A\). If \(x, y \in A\) such that neither \(x\) nor \(y\) are in \(\mathfrak p\), then \(x \notin \mathfrak p_\beta\) and \(y \notin \mathfrak p_\gamma\) for some \(\beta\) and \(\gamma\). Without loss of generality, suppose that \(\mathfrak p_\beta \supseteq \mathfrak p_\gamma\), and hence \(x, y \notin \mathfrak p_\gamma\). Since \(\mathfrak p_\gamma\) is a prime ideal, it follows that \(xy \notin \mathfrak p_\gamma\), and hence \(xy \notin \mathfrak p\). As such \(\mathfrak p\) is a prime ideal, and hence an upper bound for the chain. We now apply Zorn's lemma and conclude that the collection \(\Sigma\) has a maximal element with resepct to \(\preceq\), that is, a minimal element with resepct to inclusion.
+\end{soln}
+
+
+\begin{problem}
+    \label{prob:01-09}
+    Let $\mathfrak a$ be a proper ideal of a ring $A$.
+    Show that $\mathfrak a = r(\mathfrak a)$
+    if and only if $\mathfrak a$ is an intersection of prime ideals.
+\end{problem}
+
+\begin{soln} Suppose first that \(\mathfrak a = r(\mathfrak a)\). Since \(r(\mathfrak a)\) equals the intersection of all the prime ideals containing \(\mathfrak a\), it follows that \(\mathfrak a\) is an intersection of prime ideals. Now suppose the converse, that \(\{\mathfrak q_\alpha\}\) is some collection of prime ideals and \(\mathfrak a = \bigcap_\alpha \mathfrak q_\alpha\). Letting \(\{\mathfrak p_\beta\}\) be the collection of prime ideals containing \(\mathfrak a\), we have \(\{\mathfrak p_\beta\} \subseteq \{\mathfrak q_\alpha\}\), and thus \begin{equation*}
+    r(\mathfrak a) = \bigcap_\beta \mathfrak p_\beta \subseteq \bigcap_{\alpha} \mathfrak q_\alpha = \mathfrak a.
+\end{equation*}
+Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = r(\mathfrak a)\).
+\end{soln}
+
+
+\begin{problem}
+    \label{prob:01-10}
+    Let $A$ be a ring and $\mathfrak N$ its nilradical.
+    Show that the following are equivalent:
+    \begin{enumerate}[(i)]
+        \ii $A$ has exactly one prime ideal.
+	\ii Every element of $A$ is either a unit or nilpotent.
+	\ii $A/\mathfrak N$ is a field.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln} \textit{(i) \(\implies\) (ii).}\quad Since \(A\) has exactly one prime ideal, this ideal must also be maximal. Since the nilradical of \(A\) is the intersection of all prime ideals, it follows that \(\mathfrak N\) must equal this singular prime (and maximal) ideal. Now let \(x \in A\). If \(x\) is a unit, we are done. Otherwise, \(x\) is contained in some maximal ideal, which must necessarily be \(\mathfrak N\), and hence \(x\) must be nilpotent. \medskip
+
+\noindent\textit{(ii) \(\implies\) (iii).}\quad The condition that every element is either a unit or nilpotent means that all elements not in \(\mathfrak N\) are units. By Proposition 1.6(a), \(\mathfrak N\) must then be a maximal ideal, and thus \(A/\mathfrak N\) is a field. \medskip
+
+\noindent\textit{(iii) \(\implies\) (i).}\quad Since \(A/\mathfrak N\) is a field, \(\mathfrak N\) must be a maximal ideal. Given any prime ideal \(\mathfrak p \subset A\), we note that \(\mathfrak N \subset \mathfrak p\), and by maximality of \(\mathfrak N\), we get that \(\mathfrak p = \mathfrak N\). Thus \(A\) has a singular prime ideal, which is \(\mathfrak N\).
+\end{soln}
+
+
+\begin{problem}
+    \label{prob:01-11}
+    A ring $A$ is \vocab{Boolean} if $x^2 = x$ for all $x\in A$.
+    In a Boolean ring $A$, show that
+    \begin{enumerate}[(i)]
+        \ii $2x = 0$ for all $x\in A$.
+	\ii Every prime ideal $\mathfrak p$ is maximal,
+	and $A/\mathfrak p$ is a field with two elements.
+	\ii Every finitely generated ideal in $A$ is principal.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln} \begin{enumerate}[(i)]
+    \item Note that \(-1 = (-1)^2 = 1\), and hence \(2 = 1 + 1 = 1 - 1 = 0\), so \(2x = 0x = 0\).
+    \item The fact that \(\mathfrak p\) is maximal follows from \Cref{prob:01-07}. Alternatively, let \(x \in A\), and let \(\overline x\) be the image of \(x\) in \(A/\mathfrak p\). Then \begin{equation*}
+        \overline x^2 = \overline x \qquad \implies \qquad \overline x(\overline x - 1) = 0,
+    \end{equation*}
+    and since \(A/\mathfrak p\) is an integral domain, this means that either \(\overline x = 0\) or \(\overline x = 1\). Thus \(A/\mathfrak p\) has only two elements, and is a field, making \(\mathfrak p\) maximal.
+    \item We will prove that every ideal generated by \(n\) elements is principal, and we will do this by induction on \(n\). Clearly this holds for \(n = 1\), so suppose \(n > 1\) and that the statement is true for ideals with \(n-1\) generators. Let \((x_1, \ldots, x_n)\) be our ideal, and note that, by the inductive hypothesis, \begin{equation*}
+        (x_1, \ldots, x_n) = (x_1) + (x_2, \ldots, x_n) = (x_1) + (y) = (x_1, y)
+    \end{equation*}
+    for some \(y \in A\). Since \(x_1 + y \in (x_1, y)\), we have \((x_1 + y) \subseteq (x_1, y)\). However, we also have \((x_1 - y)(x_1 + y) = x_1^2 - y^2 = x_1 - y \in (x_1 + y)\). Thus \begin{equation*}
+        x_1 = (x_1 + y) - (x_1 - y) \qquad \text{and} \qquad y = (x_1 + y) - (x_1 - y)
+    \end{equation*}
+    are both in the ideal \((x_1 + y)\), giving us \((x_1, y) = (x_1 + y)\). Thus our ideal of \(n\) generators is principal, concluding the proof.
+\end{enumerate}
+\end{soln}
+
+
+\begin{problem}
+    \label{prob:01-12}
+    A local ring contains no idempotents besides $0$ and $1$.
+\end{problem}
+
+\begin{soln} Let \(e \in A\) be a idempotent element that is not \(0\) or \(1\), and let \(\mathfrak m\) be the only maximal ideal of \(A\). Since \(e \neq 1\), we have that \(1 - e \neq 0\), and since \((1 - e)e = e - e^2 = e-e = 0\), it follows that both \(e\) and \(1-e\) cannot be a unit. Hence, they both must be contained in the only maximal ideal \(\mathfrak m\) of \(A\). But this means that \(e + (1 - e) = 1 \in \mathfrak m\), which is a contradiction. Thus the only idempotents of \(A\) are \(0\) and \(1\).
+\end{soln}
+
+
+\subsection{Construction of an algebraic closure of a field, due to E.~Artin}
+
+\begin{problem}
+    \label{prob:01-13}
+    Let $K$ be a field and let $\Sigma$ be the set of all
+    irreducible monic polynomials $f$ in one indeterminate
+    with coefficients in $K$.
+    Let $A$ be the polynomial ring over $K$
+    generated by indeterminates $x_f$, one for each $f\in\Sigma$.
+    Let $\mathfrak a$ be the ideal of $A$
+    generated by the polynomials $f(x_f)$ for all $f\in\Sigma$.
+    Show that $\mathfrak a\ne(1)$.
+
+    Let $\mathfrak m$ be a maximal ideal of $A$ containing $\mathfrak a$,
+    and let $K_1 = A/\mathfrak m$.
+    Then $K_1$ is an extension field of $K$ in which
+    each $f\in\Sigma$ has a root.
+    Repeat the construction with $K_1$ in place of $K$,
+    obtaining a field $K_2$, and so on.
+    Let $L = \bigcup_{n=1}^\infty K_n$.
+    Then $L$ is a field in which each $f\in\Sigma$
+    splits completely into linear factors.
+    Let $\ol K$ be the set of all elements of $L$
+    which are algebraic over $K$.
+    Then, $\ol K$ is an algebraic closure of $K$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.13}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-14}
+    In a ring $A$, let $\Sigma$ be the set of all ideals in which
+    every element is a zero divisor. Show that
+    $\Sigma$ has maximal elements and that
+    every maximal element of $\Sigma$ is a prime ideal.
+    Hence the set of zero divisors in $A$ is a union of prime ideals.
+\end{problem}
+
+\begin{soln}
+    The existence of maximal elements of $\Sigma$
+    is an obvious consequence of Zorn's lemma,
+    since any increasing chain of elements of $\Sigma$
+    is bounded above by the union of the ideals in the chain
+    (which of course can only contain zero divisors).
+
+    Let $\mf p$ be a maximal element of $\Sigma$.
+    Let $x\in A$ and $y\in A-\mf p$ such that $xy\in\mf p$.
+    Since $\mf p$ only contains zero divisors,
+    $xy$ is a zero divisor. For any $a\in A$ and $p\in P$,
+    $ax + p$ is then a zero divisor because
+    \begin{equation*}
+        y(ax + p) = a(xy) + yp \in \mf p
+    \end{equation*}
+    implies that $y(ax + p)$ is a zero divisor.
+    Therefore, $(x) + \mf p$ is an ideal consisting of zero divisors
+    which contains $\mf p$, so $x\in\mf p$ by maximality of $\mf p$,
+    which means that $\mf p$ is prime.
+
+    Since every zero divisor $x$ is contained in
+    an ideal $(x)$ of only zero divisors,
+    there is a maximal element $\mf p_x \in \Sigma$ containing $x$.
+    Therefore the set of zero divisors
+    is the union of the maximal elements of $\Sigma$,
+    i.e. a union of prime ideals.
+\end{soln}
+
+\subsection{The prime spectrum of a ring}
+
+\begin{problem}
+    \label{prob:01-15}
+    Let $A$ be a ring and let $X$ be the set of all prime ideals in $A$.
+    For each subset $E$ of $A$, let $V(E)$ denote
+    the set of all prime ideals of $A$ which contain $E$.
+    Prove that
+    \begin{enumerate}[(i)]
+        \ii If $\mathfrak a$ is the ideal generated by $E$,
+	then $V(E) = V(\mathfrak a) = V(r(\mathfrak a))$.
+	\ii $V(0) = X$, $V(1) = \varnothing$.
+	\ii If $(E_t)_{t\in I}$ is any family of subsets of $A$, then
+	\begin{equation*}
+	    V\paren*{\bigcup_{t\in I}E_t} = \bigcap_{t\in I} V(E_t).
+	\end{equation*}
+	\ii $V(\mathfrak a\cap\mathfrak b) = V(\mathfrak{ab})
+	= V(\mathfrak a)\cup V(\mathfrak b)$
+	for any ideals $\mathfrak a$, $\mathfrak b$ of $A$.
+    \end{enumerate}
+    These results show that the sets $V(E)$ satisfy the axioms
+    for closed sets in a topological space. The resulting topology
+    is called the \vocab{Zariski topology}.
+    The topological space $X$ is called the \vocab{prime spectrum} of $A$,
+    and is written $\Spec(A)$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.15}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-16}
+    Draw pictures of $\Spec(\ZZ)$, $\Spec(\RR)$, $\Spec(\CC[x])$,
+    $\Spec(\RR[x])$, $\Spec(\ZZ[x])$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.16}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-17}
+    For each $f\in A$, let $X_f$ denote the complement of $V(f)$
+    in $X = \Spec(A)$. The sets $X_f$ are open. Show that they form
+    a basis of open sets for the Zariski topology, and that
+    \begin{enumerate}[(i)]
+	\ii $X_f\cap X_g = X_{fg}$.
+	\ii $X_f=\varnothing$ if and only if $f$ is nilpotent.
+	\ii $X_f = X$ if and only if $f$ is a unit.
+	\ii $X_f = X_g$ if and only if $r((f)) = r((g))$.
+	\ii $X$ is (quasi-)compact (i.e. open covers have finite subcovers).
+	\ii More generally, each $X_f$ is quasi-compact.
+	\ii An open subset of $X$ is quasi-compact
+	if and only if it is a finite union of sets $X_f$.
+    \end{enumerate}
+    The sets $X_f$ are called \vocab{basic open sets}
+    of $X = \Spec(A)$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.17}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-18}
+    For psychological reasons it is sometimes convenient to denote
+    a prime ideal of $A$ by a letter such as $x$ or $y$
+    when thinking of it as a point of $X = \Spec(A)$.
+    When thinking of $x$ as a prime ideal of $A$,
+    we denote it by $\mathfrak p_x$. Show that
+    \begin{enumerate}[(i)]
+	\ii The set $\{x\}$ is closed in $\Spec(A)$
+	if and only if $\mathfrak p_x$ is maximal.
+	\ii $\ol{\{x\}} = V(\mathfrak p_x)$.
+	\ii $y\in\ol{\{x\}}$ if and only if
+	$\mathfrak p_x\subseteq\mathfrak p_y$.
+	\ii $X$ is a $T_0$ space,
+	i.e. for distinct $x,y\in X$, there exists
+	a neighborhood of $x$ not containing $y$ and vice versa.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.18}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-19}
+    A topological space $X$ is said to be \vocab{irreducible}
+    if $X$ is nonempty and if every pair of nonempty open sets in $X$
+    intersect, or equivalently every nonempty open set is dense in $X$.
+    Show that $\Spec(A)$ is irreducible if and only if
+    the nilradical of $A$ is a prime ideal.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.19}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-20}
+    Let $X$ be a topological space.
+    \begin{enumerate}[(i)]
+	\ii If $Y$ is an irreducible (\Cref{prob:01-19})
+	subspace of $X$, then the closure $\ol Y$ of $Y$ in $X$ is irreducible.
+	\ii Every irreducible subspace of $X$ is contained
+	in a maximal irreducible subspace.
+	\ii The maximal irreducible subspaces of $X$
+	are closed and cover $X$.
+	They are called the \vocab{irreducible components} of $X$.
+	What are the irreducible components of a Hausdorff space?
+	\ii If $A$ is a ring and $X = \Spec(A)$, then
+	the irreducible components of $X$ are
+	the closed sets $V(\mathfrak p)$, where $\mathfrak p$
+	is a minimal prime ideal of $A$ (\Cref{prob:01-08}).
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.20}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-21}
+    Let $\varphi\colon A\to B$ be a ring homomorphism.
+    Let $X = \Spec(A)$ and $Y = \Spec(B)$.
+    If $\mathfrak q\in Y$, then $\varphi\inv(\mathfrak q)$
+    is a prime ideal of $A$, i.e. a point of $X$.
+    When $\varphi$ induces a mapping $\varphi^*\colon Y\to X$. Show that
+    \begin{enumerate}[(i)]
+	\ii If $f\in A$ then ${\varphi^*}\inv(X_f) = Y_{\varphi(f)}$,
+	hence $\varphi^*$ is continuous.
+	\ii If $\mathfrak a$ is an ideal of $A$, then
+	${\varphi^*}\inv(V(\mathfrak a)) = V(\mathfrak a^e)$.
+	\ii If $\mathfrak b$ is an ideal of $B$, then
+	$\ol{\varphi^*(V(\mathfrak b))} = V(\mathfrak b^c)$.
+	\ii If $\varphi$ is surjective, then
+	$\varphi^*$ is a homeomorphism from $Y$ onto
+	the closed subset $V(\ker(\varphi))$ of $X$.
+	\ii If $\varphi$ is injective, then $\varphi^*(Y)$ is dense in $X$.
+	More precisely, $\varphi^*(Y)$ is dense in $X$
+	if and only if $\ker(\varphi)\subseteq\mathfrak N$.
+	\ii Let $\psi\colon B\to C$ be another ring homomorphism.
+	Then $(\psi\circ\varphi)^* = \varphi^*\circ\psi^*$.
+	\ii Let $A$ be an integral domain with just one
+	nonzero prime ideal $\mathfrak p$, and let $K$ be
+	the field of fractions of $A$. Let $B = (A/\mathfrak p)\times K$.
+	Define $\varphi\colon A\to B$ by
+	$\varphi(x) = (\ol x,x)$, where $\ol x$ is
+	the image of $x$ in $A/\mathfrak p$.
+	Show that $\varphi^*$ is bijective but not a homeomorphism.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.21}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-22}
+    Let $A = \prod_{i=1}^n A_i$ be the direct product of rings $A_i$.
+    Show that $\Spec(A)$ is the disjoint union of open
+    (and closed) subspaces $X_i$, where $X_i$ is
+    canonically homeomorphic with $\Spec(A_i)$.
+
+    Conversely, let $A$ be any ring.
+    Show that the following statements are equivaent:
+    \begin{enumerate}[(i)]
+        \ii $X = \Spec(A)$ is disconnected.
+	\ii $A = A_1\times A_2$, where neither of the rings $A_1$, $A_2$
+	is the zero ring.
+	\ii $A$ contains an idempotent besides $0$ and $1$.
+	In particular, the spectrum of a local ring is always connected
+	(\Cref{prob:01-12}).
+    \end{enumerate}
+\end{problem}
+
+
+\begin{soln}
+    \todo{sol 1.22}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-23}
+    Let $A$ be a Boolean ring (\Cref{prob:01-11}), and let $X = \Spec(A)$.
+    \begin{enumerate}[(i)]
+	\ii For each $f\in A$, the set $X_f$ (\Cref{prob:01-17})
+	is both open and closed in $X$.
+	\ii Let $f_1,\dots,f_n\in A$. Show that
+	$X_{f_1}\cup\cdots\cup X_{f_n} = X_f$
+	for some $f\in A$.
+	\ii The sets $X_f$ are the only subsets of $X$
+	which are both open and closed.
+	\ii $X$ is a compact Hausdorff space.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    (i) Since $f(1-f) = 0$, any prime ideal $\mf p\subseteq A$
+    contains $f$ or $1-f$, and since $f+(1-f)=1$,
+    $\mf p$ can must contain \emph{exactly} one of the two.
+    This means that
+    \begin{equation*}
+	X_f = X - V(f) = V(1-f)
+    \end{equation*}
+    is both open and closed in $X$.
+
+    (ii) By \Cref{prob:01-11}(iii),
+    $(f_1,\dots,f_n)$ is principal, say equal to $(f)$,
+    because it is a finitely generated ideal in a Boolean ring. Therefore,
+    \begin{align*}
+	X_{f_1}\cup\cdots\cup X_{f_n}
+	&= (X - V(f_1))\cup\cdots\cup(X - V(f_n))
+	= X - \bigcap_{i=1}^n V(f_i)\\
+	&= X - V(f_1,\dots,f_n) = X - V(f) = X_f.
+    \end{align*}
+
+    (iii) Let $V(\mf a)$ be an arbitrary clopen subset of $X$,
+    where $\mf a\subseteq A$ is an ideal;
+    the complement $X - V(\mf a)$ can then be written as
+    $V(\mf b)$ for some other ideal $\mf b$.
+    Since $V(\mf a+\mf b) = V(\mf a)\cap V(\mf b) = \varnothing$,
+    where the first equality is by \Cref{prob:01-15}(iii),
+    $\mf a + \mf b$ must be all of $A$,
+    so there exist $a\in\mf a$ and $b\in\mf b$ such that $a+b=1$.
+    As shown in the proof of (i), $V(a)$ and $V(b)$
+    are disjoint and have union $X$, so
+    \begin{equation*}
+        X = V(\mf a)\cup V(\mf b)\subseteq
+	V(a)\cup V(b) = X
+    \end{equation*}
+    implies that $V(\mf a) = V(a) = X_b$ (and $V(\mf b) = X_a$).
+
+    (iv) Since the sets $X_f$ are a basis for $X$,
+    it suffices to check that any open cover by basis sets
+    has a finite subcover. Let $\{f_\alpha\}_{\alpha\in I}\subseteq A$
+    be a subset such that $\{X_{f_\alpha}\}_{\alpha\in I}$ covers $X$, so
+    \begin{equation*}
+	X = \bigcup_{\alpha\in I} X_{f_\alpha}
+	= X - \bigcap_{\alpha\in I} V(f)
+	= X - V(\{f_\alpha\}),
+    \end{equation*}
+    which implies that $V(\{f_\alpha\})$ is empty,
+    so the ideal generated by $\{f_\alpha\}$ is $A$.
+    Thus, there are some finitely many indices $\alpha_1,\dots,\alpha_n\in I$
+    such that $(f_{\alpha_1},\dots,f_{\alpha_n}) = (1)$, which means
+    \begin{equation*}
+	X_{f_{\alpha_1}}\cup\cdots\cup X_{f_{\alpha_n}} = X_1 = X
+    \end{equation*}
+    is a finite subcover of $\{X_{f_\alpha}\}_{\alpha\in I}$
+    by the proof of (ii). Thus, $X$ is compact.
+
+    Let $\mf p,\mf q\in X$ be two distinct points.
+    Then, suppose WLOG that $\mf p - \mf q$ is nonempty,
+    say containing $f\in A$. This implies
+    $\mf q\in X_f$ while $\mf p\notin X_f$,
+    so $X_f$ and $X - X_f = X_{1-f}$ are neighborhoods
+    of $\mf q$ and $\mf p$ respectively which are disjoint;
+    thus, $X$ is Hausdorff.
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-24}
+    Let $L$ be a lattice, in which the sup and inf
+    of two elements $a$ and $b$ are denoted $a\lor b$ and $a\land b$
+    respectively. $L$ is a \vocab{Boolean lattice}
+    (or \vocab{Boolean algebra}) if
+    \begin{enumerate}[(i)]
+        \ii $L$ has a least and greatest element (denoted by $0$, $1$
+	respectively).
+	\ii Each of $\land$, $\lor$ is distributive over the other.
+	\ii Each $a\in L$ has a unique ``complement''
+	$a'\in L$ such that $a\lor a' = 1$ and $a\land a' = 0$.
+    \end{enumerate}
+
+    Let $L$ be a Boolean lattice.
+    Define addition and multiplication in $L$ by the rules
+    \begin{equation*}
+        a+b = (a\land b') \lor (a'\land b),\quad
+	ab = a\land b.
+    \end{equation*}
+    Verify that in this way $L$ becomes a Boolean ring, say $A(L)$.
+
+    Conversely, starting from a Boolean ring $A$,
+    define an ordering on $A$ as follows: $a\le b$ means that $a = ab$.
+    Show that, with respect to this ordering, $A$ is a Boolean lattice.
+    In this way we obtain a one-to-one correspondence between
+    (isomorphism classes of) Boolean rings and
+    (isomorphism classes of) Boolean lattices.
+\end{problem}
+
+\begin{soln}
+    First, we show that for a Boolean lattice $L$, $A(L)$ is a Boolean ring.
+    The commutativity of $\lor$ and $\land$ implies that
+    addition and multiplication are commutative operations.
+    Since $0' = 1$, the additive identity is $0$
+    and the multiplicative identity is $1$:
+    \begin{gather*}
+        a+0 = (a\land 0')\lor(a'\land 0) = (a\land 1)\lor 0 = a,\\
+	a\cdot 1 = a\land 1 = a.
+    \end{gather*}
+    The additive inverse of $a$ is $a$ itself, since
+    \begin{equation*}
+        a+a = (a\land a')\lor(a'\land a) = 0\lor0=0.
+    \end{equation*}
+    Associativity of multiplication is obvious
+    from associativity of $\land$.
+    To show that addition is associative,
+    we have the following computation,
+    noting that $(x\lor y)' = x'\land y'$ and $(x\land y)' = x'\lor y'$.
+    \todo{annoying}
+
+    Multiplication distributes over addition because
+    \begin{align*}
+	ab+ac
+	&= (a\land b\land (a\land c)')\lor((a\land b)'\land a\land c)\\
+	&= (a\land b\land (a'\lor c'))\lor((a'\lor b')\land a\land c)\\
+	&= \underbrace{(a\land b\land a')}_{=0}\lor(a\land b\land c')
+	\lor \underbrace{(a'\land a\land c)}_{=0}\lor(b'\land a\land c)\\
+	&= a\land((b\land c')\lor(b'\land c)) = a(b+c).
+    \end{align*}
+    Finally, $a^2 = a\land a = a$ for all $a$, so $A(L)$ is a Boolean ring.
+
+    In the given ordering on a Boolean ring $A$,
+    the infimum of $a,b\in A$ is $ab$, since
+    $a\cdot ab = b\cdot ab = ab$ implies $ab\le a$ and $ab\le b$, and
+    if $c\le a$ and $c\le b$, i.e. $ac = bc = c$,
+    then $cab = c$ implies $c\le ab$ as well.
+    The supremum of $a,b\in A$ is $a+b-ab$, since
+    \begin{equation*}
+	a\cdot(a+b-ab) = a^2+ab-a^2b = a\quad\text{and}\quad
+	b\cdot(a+b-ab) = ab+b^2-ab^2 = b
+    \end{equation*}
+    implies that $a\le a+b-ab$ and $b\le a+b-ab$,
+    and if $a\le c$ and $b\le c$, i.e. $ac=a$ and $bc=b$, then
+    \begin{equation*}
+	c(a+b-ab) = ac+bc-abc = a+b-ab
+    \end{equation*}
+    implies that $a+b-ab\le c$ too.
+    Now, we verify the hypotheses for a Boolean lattice.
+    \begin{enumerate}[(i)]
+        \ii The least and greatest elements of this lattice are
+	$0$ and $1$, respectively, since
+	$0 = 0\cdot a$ and $a = a\cdot 1$ for all $a\in A$.
+	\ii The sup and inf distribute over one another since
+	\begin{gather*}
+	    (a\land b)\lor(a\land c)
+	    = ab + ac - (ab)(ac)
+	    = a(b + c - bc)
+	    = a\land(b\lor c)\\
+	    (a\lor b)\land(a\lor c)
+	    = (a+b-ab)(a+c-ac)
+	    = a + bc - abc
+	    = a\lor(b\land c).
+	\end{gather*}
+	\ii A complement $a'$ of $a\in A$ must satisfy
+	\begin{equation*}
+	    a\lor a' = a+a'-aa' = 1,\quad
+	    a\land a' = aa' = 0.
+	\end{equation*}
+	The two equations together imply $a' = 1-a$,
+	and clearly $1-a$ fits the bill
+	since $a(1-a) = a - a^2 = 0$
+	and $a + (1-a) + a(1-a) = a + (1-a) = 1$,
+	so the unique complement of $a$ is $1-a$.
+    \end{enumerate}
+\end{soln}
+
+\begin{problem}
+    \label{prob:01-25}
+    From the last two exercises deduce Stone's theorem,
+    that every Boolean lattice is isomorphic to
+    the lattice of open-and-closed sets
+    of some compact Hausdorff topological space.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.25}
+\end{soln}
+
+\begin{problem} \label{prob:01-26} Let \(A\) be a ring. The subspace of
+    \(\Spec(A)\) consisting of the \emph{maximal} ideals of \(A\), with the
+    induced topology, is called the \vocab{maximal spectrum} of \(A\) and is
+    denoted by \(\Max(A)\). For arbitrary commutative rings it does not have
+    the nice functorial properties of \(\Spec(A)\) (see \Cref{prob:01-21}),
+    because the inverse image of maximal ideal under a ring homomorphism need
+    not be maximal.
+
+    Let \(X\) be a compact Hausdorff space and let \(C(X)\) denote the ring of
+    all real-valued continuous functions on \(X\) (add and multiply functions
+    by adding and multiplying their values). For each \(x \in X\), let
+    \(\mathfrak m_x\) be the set of all \(f \in C(X)\) such that \(f(x) = 0\).
+    The ideal \(\mathfrak m_x\) is maximal, because it is the kernel of the
+    (surjective) homomorphism \(C(X) \to \RR\) which takes \(f\) to \(f(x)\).
+    If \(\widetilde X\) denotes \(\Max(C(X))\), we have therefore defined a
+    mapping \(\mu\!: X \to \widetilde X\), namely \(x \mapsto \mathfrak m_x\). 
+
+    We shall now show that \(\mu\) is a homeomorphism of \(X\) onto
+    \(\widetilde X\).
+    \begin{enumerate}[(i)] \item Let \(\mathfrak m\) be any
+	maximal ideal of \(C(X)\), and let \(V = V(\mathfrak m)\) be the set of
+	common zeros of the functions in \(\mathfrak m\): that is,
+	\begin{equation*} V = \{x \in X \mid f(x) = 0\ \text{ for all } f \in
+	\mathfrak m\}. \end{equation*} Suppose that \(V\) is empty. Then
+	for each \(x \in X\) there exists \(f_x \in \mathfrak m\) such that
+	\(f_x(x) \neq 0\). Since \(f_x\) is continuous, there is an open
+	neighborhood \(U_x\) of \(x\) in \(X\) on which \(f_x\) does not
+	vanish. By compactness a finite number the neighborhoods, say
+	\(U_{x_1}, \ldots, U_{x_n}\), cover \(X\). Let \begin{equation*} f
+	= f_{x_1}^2 + \cdots + f_{x_n}^2. \end{equation*} Then \(f\) does
+	not vanish at any point of \(X\), hence is a unit in \(C(X)\). But
+	this contradicts \(f \in \mathfrak m\), hence \(V\) is not empty.
+
+	Let \(x\) be a point of \(V\). Then \(\mathfrak m \subset \mathfrak
+	m_x\), hence \(\mathfrak m = \mathfrak m_x\) because \(\mathfrak
+	m\) is maximal. Hence \(\mu\) is surjective.
+
+	\item By Urysohn's Lemma the continuous functions seperate the
+	    points of \(X\). Hence \(x \neq y \implies \mathfrak m_x \neq
+	    \mathfrak m_y\), and therefore \(\mu\) is injective.
+
+	\item Let \(f \in C(X)\); let \begin{equation*} U_f = \{x \in X
+	    \mid f(x) \neq 0\} \end{equation*} and let
+	    \begin{equation*} \widetilde U_f = \{\mathfrak m \in
+	    \widetilde X \mid f \notin \mathfrak m\}. \end{equation*}
+	    Show that \(\mu(U_f) = \widetilde U_f\). The open sets
+	    \(U_f\) (resp. \(\widetilde U_f\)) form a basis of the
+	    topology of \(X\) (resp. \(\widetilde X\)) and therefore
+	    \(\mu\) is a homeomorphism.
+
+	    Thus \(X\) can be reconstructed from the ring of functions
+	    \(C(X)\).
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.26}
+\end{soln}
+
+
+\subsection{Affine algebraic varieties}
+
+
+\begin{problem} \label{prob:01-27}
+    Let \(k\) be an algebraically closed
+    field and let
+    \begin{equation*}
+	f_\alpha(t_1, \ldots, t_n) = 0
+    \end{equation*}
+    be a set of polynomial equations in \(n\) variables
+    with coefficients in \(k\). The set \(X\) of all points \(x = (x_1,
+    \ldots, x_n) \in k^n\) which satisfy these equations is an
+    \vocab{affine algebraic variety}.
+
+    Consider the set of all polynomials \(g \in k[t_1, \ldots, t_n]\) with
+    the property that \(g(x) = 0\) for all \(x \in X\). This set is an
+    ideal \(I(X)\) in the polynomial ring, and is called the \vocab{ideal
+    of the variety \(X\)}. The quotient ring
+    \begin{equation*}
+	P(X) = k[t_1,\dots,t_n]/I(X)
+    \end{equation*}
+    is the ring of
+    polynomial functions on \(X\), because two polynomials \(g, h\)
+    define the same polynomial function on \(X\) if and only if \(g -
+    h\) vanishes at every point of \(X\), that is, if and only if \(g -
+    h \in I(X)\).
+
+    Let \(\xi_i\) be the image of \(t_i\) in \(P(X)\). The \(\xi_i\)
+    \((1 \leq i \leq n)\) are the \vocab{coordinate functions} on
+    \(X\): if \(x \in X\), then \(\xi_i(x)\) is the \(i\)th coordinate
+    of \(x\). \(P(X)\) is generated as a \(k\)-algebra by the
+    coordinate functions, and is called the \vocab{coordinate ring} (or
+    affine algebra) of \(X\).
+
+    As in \Cref{prob:01-26}, for each \(x \in X\) let \(\mathfrak m_x\)
+    be the ideal of all \(f \in P(X)\) such that \(f(x) = 0\); it is a
+    maximal ideal of \(P(X)\). Hence, if \(\widetilde X = \Max(P(X))\),
+    we have defined a mapping \(\mu\!: X \to \widetilde X\), namely \(x
+    \mapsto \mathfrak m_x\). 
+
+    It is easy to show that \(\mu\) is injective: if \(x \neq y\), we must
+    have \(x_i \neq y_i\) for some \(i\) (\(1 \leq i \leq n\)), and hence
+    \(\xi_i - x_i\) is in \(\mathfrak m_x\) but not in \(\mathfrak m_y\), so that
+    \(\mathfrak m_x \neq \mathfrak m_y\). Which is less obvious (but still true) is
+    that \(\mu\) is \emph{surjective}.
+    This is one form of Hilbert's Nullstellensatz.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.27}
+\end{soln}
+
+
+\begin{problem} \label{prob:01-28} Let \(f_1, \ldots, f_m\) be elements of
+    \(k[t_1, \ldots, t_n]\). They determine a \vocab{polynomial mapping}
+    \(\varphi\!: k^n \to k^m\): if \(x \in k^n\), the coordinates of
+    \(\varphi(x)\) are \(f_1(x), \ldots, f_m(x)\).
+
+    Let \(X, Y\) be affine algebraic varities in \(k^n, k^m\), respectively. A
+    mapping \(\varphi\!: X \to Y\) is said to be \vocab{regular} if \(\varphi\)
+    is the restriction to \(X\) of some polynomial mapping \(k^n\) to \(k^m\).
+
+    If \(\eta\) is a polynomial function on \(Y\), then \(\eta \circ \varphi\) is a
+    polynomial function on \(X\). Hence \(\varphi\) induces a \(k\)-algebra
+    homomorphism \(P(Y) \to P(X)\), namely \(\eta \mapsto \eta \circ \varphi\).
+    Show that in this way we obtain a one-to-one correspondence between the regular
+    mappings \(X \to Y\) and the \(k\)-algebra homomorphisms \(P(Y) \to P(X)\).
+\end{problem}
+
+\begin{soln}
+    \todo{sol 1.28}
+\end{soln}
+
