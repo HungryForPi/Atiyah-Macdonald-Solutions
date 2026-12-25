@@ -533,7 +533,17 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
     \end{equation*}
     As such, \(\{f_j\}_{j \in J}\) is a finite subcover of \(\{f_i\}_{i \in I}\), completing the proof.
 
-    \item \todo{sol 1.17(vi)}
+    \ii Note that $X_f = X_g$ is equivalent to $V(f) = V(g)$.
+    If $V(f) = V(g)$, then
+    \begin{equation*}
+	r((f)) = \bigcap_{\mf p\in V(f)} \mf p
+	= \bigcap_{\mf q\in V(g)}\mf q = r((g)).
+    \end{equation*}
+    Conversely, $r((f)) = r((g))$ implies
+    \begin{equation*}
+        V(f) = V(r((f))) = V(r((g))) = V(g),
+    \end{equation*}
+    where the first and last equalities are by \Cref{prob:01-15}(i).
     
     \item If \(U\) is a finite union of basic open sets, then it is quasi-compact because a finite union of quasi-compact sets is quasi-compact. Conversely, suppose \(U\) is an quasi-compact open subset of \(X\). Since \(U\) is open and the basic open sets form a basis of the topology on \(X\), we have that \(U = \bigcup_{i \in I} X_{f_i}\) for some collection \(\{X_i\}_{i \in I}\) of basic open sets. By quasi-compactness, we can choose a finite subcollection \(\{X_{f_j}\}_{j \in J}\) that covers \(U\), making \(U\) the finite union of basic open sets.
 \end{enumerate}
@@ -624,7 +634,7 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
     Let $X = \Spec(A)$ and $Y = \Spec(B)$.
     If $\mathfrak q\in Y$, then $\varphi\inv(\mathfrak q)$
     is a prime ideal of $A$, i.e. a point of $X$.
-    When $\varphi$ induces a mapping $\varphi^*\colon Y\to X$. Show that
+    Hence $\varphi$ induces a mapping $\varphi^*\colon Y\to X$. Show that
     \begin{enumerate}[(i)]
 	\ii If $f\in A$ then ${\varphi^*}\inv(X_f) = Y_{\varphi(f)}$,
 	hence $\varphi^*$ is continuous.
@@ -650,35 +660,73 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
     \end{enumerate}
 \end{problem}
 
-\begin{soln} \begin{enumerate}[(i)]
-    \item We see \begin{align*}
+\begin{soln}
+    \begin{enumerate}[(i)]
+    \ii We see \begin{align*}
         (\varphi^*)^{-1}(X_f) &= (\varphi^*)^{-1}(\{x \in X \mid f \notin \mf p_x\}) \\ &= \{y \in X \mid f \notin \varphi^{-1}(\mf q_y)\} = \{y \in Y \mid \varphi(f) \notin \mf q_y\} = Y_{\varphi(f)}.
     \end{align*}
 
-    \item Similar to the previous part, we see that \begin{align*}
+    \ii Similar to the previous part, we see that \begin{align*}
         (\varphi^*)^{-1}(V(\mf a)) &= (\varphi^*)^{-1}(\left\{x \in X \mid \mf a \subseteq \mf p_x\right\}) \\ &= \{y \in Y \mid \mf a \subseteq \varphi^{-1}(\mf q_y)\} = \{y \in Y \mid \mf a^e \subseteq \mf q_y\} = V(\mf a^e).
     \end{align*}
 
-    \item Without loss of generality, we can suppose that \(\mf b\) is a radical ideal, so \(\mf b\) equals the intersection of all the prime ideals that contain it. Elements of \(\varphi^*(V(\mf b))\) are of the form \(\mf q^c = \varphi^{-1}(\mf q)\) where \(\mf q\) is a prime ideal of \(B\) containing \(\mf b\). As such, we have \(\mf b^c \subseteq \mf q^c\), and so \(\varphi^*(V(\mf b)) \subseteq V(\mf b^c)\).
+    \ii Without loss of generality, we can suppose that \(\mf b\) is a radical ideal, so \(\mf b\) equals the intersection of all the prime ideals that contain it. Elements of \(\varphi^*(V(\mf b))\) are of the form \(\mf q^c = \varphi^{-1}(\mf q)\) where \(\mf q\) is a prime ideal of \(B\) containing \(\mf b\). As such, we have \(\mf b^c \subseteq \mf q^c\), and so \(\varphi^*(V(\mf b)) \subseteq V(\mf b^c)\).
     
     Now consider any closed subset of \(X\) containing \(\varphi^*(V(\mf b))\), which must be of the form \(V(\mf a)\) for some ideal \(\mf a\) of \(A\). Thus for any prime ideal \(\mf q\) containing \(\mf b\), we have that \(\mf a \subseteq \mf q^c\). As such, we get \begin{equation*}
         \mf a \subseteq \bigcap_{\mf b \subset \mf q} \mf q^c = \left(\bigcap_{\mf b \subset \mf q} \mf q\right)^c = \mf b^c,
     \end{equation*}
     where the last equality follows from the fact that \(\mf b\) is a radical ideal. Thus, we have that \(V(\mf b^c) \subset V(\mf a)\). As such, every closed set containing \(\varphi^*(V(\mf b))\) contains \(V(\mf b^c)\), giving us that \(\ol{\varphi^*(V(\mf b))} = V(\mf b^c)\).
 
-    \item \todo{sol 1.21(iv) its just correspondence thm slop isnt it}
-    
-    \item Let us prove the more general second statement, which implies the first statement. We see that \begin{align*}
+    \ii Since every ideal contains $0$,
+    $\varphi\inv(\mf q)$ contains $\ker\varphi$ for any $\mf q\in Y$.
+    Moreover, any prime ideal $\mf p\subseteq A$ containing $\ker\varphi$
+    arises as the preimage of the ideal $\varphi(\mf p)$ in $B$,
+    which is prime because prime ideals of $A$ containing $\ker\varphi$
+    biject to prime ideals of $B\cong A/\ker\varphi$ via $\varphi$
+    due to the fourth isomorphism theorem,
+    so $\varphi^*\colon Y\to V(\ker\varphi)$ is surjective.
+    Also, $\varphi^*$ is injective because
+    two distinct ideals in $B$ obviously have distinct preimages in $A$,
+    so $\varphi^*\colon Y\to V(\ker\varphi)$ is a bijection.
+
+    To show that $\varphi^*$ is a homeomorphism,
+    we note that it is continuous by (i)
+    and that it is a closed map because
+    for any ideal $\mf b\subseteq B$,
+    \begin{equation*}
+	\varphi^*(V(\mf b))
+	= \{\varphi\inv(\mf p) : \mf p\supseteq\mf b\text{ prime}\}
+	= \{\mf q\subseteq A\text{ prime} : \mf q\supseteq\varphi\inv(\mf b)\}
+	= V(\varphi\inv(\mf b)),
+    \end{equation*}
+    where the second equality comes from the surjectivity of $\varphi^*$.
+
+    \ii Let us prove the more general second statement, which implies the first statement. We see that \begin{align*}
         \varphi^*(Y) \text{ dense in X} &\quad\iff\quad \ol{\varphi^*(V(0))} = X \\ &\quad\iff\quad V(\ker \varphi) = X \\ &\quad\iff\quad \ker \varphi \subseteq \mf N.
     \end{align*}
     Here the second if and only if follows from \Cref{prob:01-21}(iii) and the fact that \((0)^c = \varphi^{-1}(0) = \ker \varphi\), and the third if and only if follows from the fact that nilradical is the intersection of all the prime ideals of \(A\).
 
-    \item Given any prime ideal \(\mf r\) of \(C\), we see that \begin{equation*}
+    \ii Given any prime ideal \(\mf r\) of \(C\), we see that \begin{equation*}
         (\psi \circ \varphi)^*(\mf r) = (\psi \circ \varphi)^{-1}(\mf r) = \varphi^{-1}(\psi^{-1}(\mf r)) = (\varphi* \circ \psi*)(\mf r).
     \end{equation*}
     Thus, we have that \((\psi \circ \varphi)^* = \varphi^* \circ \psi^*\).
 
-    \item \todo{sol 1.21(vii)}
+    \ii Since $B$ is the product of two fields,
+    its only prime ideals are
+    $\{0\}\times K$ and $(A/\mf p)\times\{0\}$.
+    The preimages of these under $\varphi$ are respectively
+    \begin{equation*}
+	\varphi\inv(\{0\}\times K) = \mf p
+	\text{ and }
+	\varphi\inv((A/\mf p)\times\{0\}) = 0,
+    \end{equation*}
+    so $\varphi^*$ is a bijection between $\Spec(A)$ and $\Spec(B)$.
+    However, the zero ideal is not a closed point in $A$
+    because it is a subset of $\mf p$,
+    while $A/\mf p\times\{0\}$ is a closed point in $B$
+    because it is the only point of $ V((\ol x,0))$
+    for any nonzero $\ol x\in A/\mf p$,
+    so $\varphi^*$ is not a closed map, hence not a homeomorphism.
 \end{enumerate}
 \end{soln}
 
@@ -1059,7 +1107,7 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
     It is easy to show that \(\mu\) is injective: if \(x \neq y\), we must
     have \(x_i \neq y_i\) for some \(i\) (\(1 \leq i \leq n\)), and hence
     \(\xi_i - x_i\) is in \(\mathfrak m_x\) but not in \(\mathfrak m_y\), so that
-    \(\mathfrak m_x \neq \mathfrak m_y\). Which is less obvious (but still true) is
+    \(\mathfrak m_x \neq \mathfrak m_y\). What is less obvious (but still true) is
     that \(\mu\) is \emph{surjective}.
     This is one form of Hilbert's Nullstellensatz.
 \end{problem}
