@@ -806,6 +806,31 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 	and $a + (1-a) + a(1-a) = a + (1-a) = 1$,
 	so the unique complement of $a$ is $1-a$.
     \end{enumerate}
+    Call this Boolean lattice $L(A)$.
+
+    For a Boolean ring $A$, the operations $\oplus$ and $\otimes$
+    of $A(L(A))$ in terms of the addition and multiplication of $A$ are
+    \begin{equation*}
+        a\oplus b = (a\land b')\lor (a'\land b)
+	= ab' + a'b - aa'bb' = a+b,\quad
+	a\otimes b = a\land b = ab,
+    \end{equation*}
+    so there is a ring isomorphism between $A$ and $A(L(A))$
+    given by the identity map on the underlying sets.
+    Conversely, for a Boolean lattice $L$,
+    the sup of $a,b\in L(A(L))$ is
+    \begin{equation*}
+	a + b - ab = 1 - (1 - a)(1 - b)
+	= (a'\land b')' = a\lor b
+    \end{equation*}
+    and the inf is
+    \begin{equation*}
+        ab = a\land b,
+    \end{equation*}
+    so there is an analogous isomorphism of lattices between $L$ and $L(A(L))$.
+    This means there is a correspondence not only
+    between isomorphism classes of Boolean rings and Boolean lattices,
+    but butween Boolean rings and Boolean lattices on the nose.
 \end{soln}
 
 \begin{problem}
@@ -817,7 +842,7 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 \end{problem}
 
 \begin{soln}
-    \todo{sol 1.25}
+
 \end{soln}
 
 \begin{problem} \label{prob:01-26} Let \(A\) be a ring. The subspace of
