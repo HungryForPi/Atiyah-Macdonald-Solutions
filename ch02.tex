@@ -1,1 +1,345 @@
 \section{Chapter 2}
+
+\begin{problem}
+    \label{prob:02-01}
+    Show that $(\ZZ/m\ZZ)\tensor_{\ZZ}(\ZZ/n\ZZ) = 0$ if $m,n$ are coprime.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.1}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-02}
+    Let $A$ be a ring, $\mf{a}$ an ideal, $M$ an $A$-module.
+    Show that $(A/\mf{a})\tensor_A M$ is isomorphic to $M/\mf{a}M$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.2}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-03}
+    Let $A$ be a local ring, $M$ and $N$ finitely generated $A$-modules.
+    Prove that if $M \tensor N = 0$, then $M=0$ or $N=0$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.3}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-04}
+    Let $M_i (i \in I)$ be any family of $A$-modules, and let $M$ be their direct sum.
+    Prove that $M$ is flat $\iff$ each $M_i$ is flat.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.4}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-05}
+    Let $A[x]$ be the ring of polynomials in one indeterminate over a ring $A$. 
+    Prove that $A[x]$ is a flat $A$-algebra.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.5}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-06}
+    For any $A$-module, let $M[x]$ denote the set of all polynomials in $x$ with
+    coefficients in $M$, that is to say expressions of the form
+    \[
+        m_0 + m_1 x + \cdots + m_r x^r \quad (m_i \in M).
+    \]
+    Defining the product of an element in $A[x]$ and an element in $M[x]$ in
+    the obvious way, show that $M[x]$ is an $A[x]$-module.
+
+    Show that $M[x] \cong A[x] \tensor_A M$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.6}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-07}
+    Let $\mf{p}$ be a prime ideal in $A$. Show that $\mf{p}[x]$ is a prime ideal
+    in $A[x]$. If $\mf{m}$ is a maximal ideal in $A$, is $\mf{m}[x]$ a
+    maximal ideal in $A[x]$?
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.7}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-08}
+    \begin{enumerate}[(i)]
+    \ii If $M$ and $N$ are flat $A$-modules, then so is $M \tensor_A N$.
+
+    \ii if $B$ is a flat $A$-algebra and $N$ is a flat $B$-module, then $N$ is
+    flat as an $A$-module.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.8}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-09}
+    Let $0 \to M' \to M \to M'' \to 0$ be an exact sequence of $A$-modules.
+    If $M$ and $M''$ are finitely generated, then so is $M$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.9}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-10}
+    Let $A$ be a ring, $\mf{a}$ an ideal contained in the Jacobson radical of $A$;
+    let $M$ be an $A$-module and $N$ a finitely generated $A$-module, and let
+    $u: M \to N$ be a homomorphism. If the induced homomorphism $M/\mf{a}M \to N/\mf{a}N$
+    is surjective, then $u$ is surjective.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.10}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-11}
+    Let $A$ be a ring $\neq 0$. Show that $A^m \cong A^n \implies m = n$.
+    
+    If $\phi: A^m \to A^n$ is surjective, then $m \geq n$.
+
+    If $\phi: A^m \to A^n$ is injective, is it always the case that $m \leq n$?
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.11}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-12}
+    Let $M$ be a finitely generated $A$-module and let $\phi: M \to A^n$ a surjective
+    homomorphism. Show that $\ker \phi$ is finitely generated.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.12}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-13}
+    Let $f: A \to B$ be a ring homomorphism, and let $N$ be a $B$-module.
+    Regarding $N$ as an $A$-module by restriction of scalars, form the $B$-module
+    $N_B = B \tensor_A N$. Show that the homomorphism $g: N \to N_B$ which maps
+    $y$ to $1 \tensor y$ is injective and that $g(N)$ is a direct summand of $N_B$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.13}
+\end{soln}
+
+\subsection{Direct limits}
+
+\begin{problem}
+    \label{prob:02-14}
+    A partially ordered set $I$ is said to be a \vocab{directed} set if for each
+    pair $i, j$ in $I$ there exists $k \in I$ such that $i \leq k$ and $j \leq k$.
+
+    Let $A$ be a ring, let $I$ be a directed set and let $(M_i)_{i \in I}$ be a
+    family of $A$-modules indexed by $I$. For each pair $i,j$ in $I$ such that
+    $i \leq j$, let $\mu_{ij}: M_i \to M_j$ be an $A$-homomorphism, and suppose
+    that the following axioms are satisfied:
+
+    \begin{enumerate}[(1)]
+    \ii $\mu_{ii}$ is the identity mapping of $M_i$, for all $i \in I$;
+    \ii $\mu_{ik} = \mu_{jk}\circ\mu_{ij}$ whenever $i \leq j \leq k$.
+    \end{enumerate}
+    Then the modules $M_i$ and homomorphisms $\mu_{ij}$ are said to form a \vocab{direct system}
+    $\mathbb{M} = (M_i, \mu_{ij})$ over the directed set $I$.
+
+    We shall construct an $A$-module $M$ called the \vocab{direct limit} of the direct
+    system $\mathbb{M}$. Let $C$ be the direct sum of the $M_i$ and identify each
+    module $M_i$ with its canonical image in $C$. Let $D$ be the submodule of $C$
+    generated by all elements of the form $x_i - \mu_{ij}(x_i)$ where $i \leq j$
+    and $x_i \in M_i$. Let $M = C/D$, let $\mu: C \to M$ be the projection 
+    and let $\mu_i$ be the restriction of $\mu$ to $M_i$.
+
+    The module $M$, or more correctly the pair consisting of $M$ and the family
+    of homomorphisms $\mu_i: M_i \to M$, is called the \textit{direct limit} of
+    the direct system $\mathbb{M}$, and is written $\lim\limits_{\rightarrow} M_i$.
+    From the construction it is clear that $\mu_i = \mu_j \circ \mu_{ij}$ whenever $i \leq j$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.14}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-15}
+    In the situation of Exercise 14, show that every element of $M$ can be written
+    in the form $\mu_i(x_i)$ for some $i \in I$ and some $x_i \in M_i$.
+
+    Show also that if $\mu_i(x_i) = 0$ there exists $j \geq i$ such that 
+    $\mu_{ij}(x_i) = 0$ in $M_j$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.15}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-16}
+    Show that the direct limit is characterized (up to isomorphism) by the following
+    property. Let $N$ be an $A$-module and for each $i \in I$ let $\alpha_i: M_i \to N$
+    be an $A$-module homomorphism such that $\alpha_i = \alpha_j \circ \mu_{ij}$ 
+    wwhenever $i \leq j$. Then there exists a unique homomorphsim $\alpha: M \to N$
+    such that $\alpha_i = \alpha \circ \mu_i$ for all $i \in I$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.16}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-17}
+    Let $(M_i)_{i \in I}$ be a family of submodules of an $A$-module, such that for
+    every pair of indices $i,j$ in $I$ there exists $k \in I$ such that
+    $M_i + M_j \subseteq M_k$. Define $i \leq j$ to mean $M_i \subseteq M_j$ and let
+    $\mu_{ij}: M_i \to M_j$ be the embedding of $M_i$ in $M_j$. Show that
+    \[
+        \lim_{\rightarrow} M_i = \sum M_i = \bigcup M_i.
+    \]
+    In particular, any $A$-module is the direct limit of its finitely generated submodules.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.17}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-18}
+    Let $\mathbb{M} = (M_i, \mu_{ij})$, $\mathbb{N} = (N_i, \nu_{ij})$ be direct
+    systems of $A$-modules over the same directed set. Let $M, N$ be the direct
+    limits and $\mu_i: M_i \to M$, $\nu_i: N_i \to N$ the associated homomorphisms.
+
+    A \vocab{homomorphism} $\Phi: \mathbb{M} \to \mathbb{N}$ is by definition a
+    family of $A$-module homomorphisms $\phi_i : M_i \to N_i$ such that
+    $\phi_j \circ \mu_{ij} = \nu_{ij} \circ \phi_i$ whenever $i \leq j$. Show that
+    $\Phi$ defines a unique homomorphism $\phi = \lim\limits_{\rightarrow} \phi_i: M \to N$
+    such that $\phi \circ \mu_i = \nu_i \circ \phi_i$ for all $i \in I$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.18}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-19}
+    A sequence of direct systems and homomorphisms
+    \[
+        \mathbb{M} \to \mathbb{N} \to \mathbb{P}
+    \]
+    is \vocab{exact} if the corresponding sequence of modules and module homomorphisms
+    is exact for each $i \in I$. Show that the sequence ??? of direct limits is
+    then exact.
+    \todo{online version is scanned incorrectly, clarify}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.19}
+\end{soln}
+
+\subsection{Tensor products commute with direct limits}
+
+\begin{problem}
+    \label{prob:02-20}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.20}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-21}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.21}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-22}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.22}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-23}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.23}
+\end{soln}
+
+\subsection{Flatness and Tor}
+
+\begin{problem}
+    \label{prob:02-24}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.24}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-25}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.25}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-26}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.26}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-27}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.27}
+\end{soln}
+
+\begin{problem}
+    \label{prob:02-28}
+    
+\end{problem}
+
+\begin{soln}
+    \todo{sol 2.28}
+\end{soln}
