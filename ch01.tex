@@ -926,7 +926,21 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 \end{problem}
 
 \begin{soln}
+<<<<<<< Updated upstream
     \todo{sol 1.25}
+=======
+    Let $L$ be any Boolean lattice.
+    By \Cref{prob:01-24}(iii), the only clopen sets
+    of $\Spec(A(L))$ are the basis sets $X_f$ for $f\in A(L)$.
+    The lattice of these clopen sets is isomorphic to $L$, since
+    \begin{equation*}
+	X_f\cup X_g = X_{f+g-fg},\quad
+	X_f\cap X_g = X_{fg}
+    \end{equation*}
+    (the computations to verify these
+    are the ones used to verify that $L(A(L))$ is a lattice),
+    which implies that the lattice is isomorphic to $L(A(L))\cong L$.
+>>>>>>> Stashed changes
 \end{soln}
 
 \begin{problem} \label{prob:01-26} Let \(A\) be a ring. The subspace of
@@ -978,14 +992,32 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 	    \(U_f\) (resp. \(\widetilde U_f\)) form a basis of the
 	    topology of \(X\) (resp. \(\widetilde X\)) and therefore
 	    \(\mu\) is a homeomorphism.
-
-	    Thus \(X\) can be reconstructed from the ring of functions
-	    \(C(X)\).
     \end{enumerate}
+    Thus \(X\) can be reconstructed from the ring of functions
+    \(C(X)\).
 \end{problem}
 
 \begin{soln}
-    \todo{sol 1.26}
+    The only thing that needs to be shown is the claims in (iii) that
+    $\mu(U_f) = \widetilde U_f$ and that the $U_f$s and $\widetilde U_f$s
+    form bases for their respective spaces.
+    The first is obvious:
+    \begin{equation*}
+	\mu(U_f) = \{\mf m_x : x\in U_f\}
+	= \{\mf m_x : f(x)\ne 0\}
+	= \{\mf m_x : f\notin\mf m_x\}
+	= \widetilde U_f.
+    \end{equation*}
+    To show that $\mathcal B = \{U_f : f\in X\}$ is a basis for $X$,
+    observe that $\mathcal B$ covers $X$
+    (since $U_1$, the set corresponding to
+    the constant function $1\in C(X)$, equals $X$) and that
+    the intersection of two elements of $\mathcal B$
+    is another element of $\mathcal B$:
+    \begin{equation*}
+	U_f\cap U_g = \{x\in X : f(x)\ne 0, g(x)\ne 0\}
+	= U_{fg}.\qedhere
+    \end{equation*}
 \end{soln}
 
 
