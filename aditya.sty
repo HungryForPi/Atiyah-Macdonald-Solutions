@@ -161,15 +161,25 @@
 \usepackage[marginparwidth=1.7in,top=1in,bottom=1in,left=1in,right=2in]{geometry}
     \newenvironment{soln}{\begin{proof}[Solution]}{\end{proof}}
     \declaretheoremstyle[spaceabove=6pt,spacebelow=6pt,bodyfont=\normalfont]{boldhead}
-    \declaretheorem[style=boldhead,name=Theorem,numberwithin=section]{theorem}
+
+    \declaretheorem[style=boldhead,name=Problem,numberwithin=section]{problem}
+    \declaretheorem[style=boldhead,name=Theorem,numberwithin=problem]{theorem}
     \declaretheorem[style=boldhead,name=Lemma,sibling=theorem]{lemma}
     \declaretheorem[style=boldhead,name=Definition,sibling=theorem]{definition}
     \declaretheorem[style=boldhead,name=Proposition,sibling=theorem]{prop}
     \declaretheorem[style=boldhead,name=Corollary,sibling=theorem]{corollary}
     \declaretheorem[style=boldhead,name=Remark,sibling=theorem]{remark}
     \declaretheorem[style=boldhead,name=Example,sibling=theorem]{example}
-    \declaretheorem[style=boldhead,name=Exercise,sibling=theorem]{exercise}
-    \declaretheorem[style=boldhead,name=Problem,sibling=theorem]{problem}
+
+    % unnumbered environments
+    \declaretheorem[style=boldhead,name=Theorem,numbered=no]{theorem*}
+    \declaretheorem[style=boldhead,name=Lemma,numbered=no]{lemma*}
+    \declaretheorem[style=boldhead,name=Definition,numbered=no]{definition*}
+    \declaretheorem[style=boldhead,name=Proposition,numbered=no]{prop*}
+    \declaretheorem[style=boldhead,name=Corollary,numbered=no]{corollary*}
+    \declaretheorem[style=boldhead,name=Remark,numbered=no]{remark*}
+    \declaretheorem[style=boldhead,name=Example,numbered=no]{example*}
+    \declaretheorem[style=boldhead,name=Problem,numbered=no]{problem*}
 \else\ifpaper
     \declaretheoremstyle[spaceabove=6pt,spacebelow=6pt,bodyfont=\normalfont]{boldhead}
     \declaretheorem[style=boldhead,name=Theorem,numberwithin=section]{theorem}
