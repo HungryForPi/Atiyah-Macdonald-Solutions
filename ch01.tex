@@ -751,7 +751,39 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 
 
 \begin{soln}
-    \todo{sol 1.22}
+    Let $\mf p$ be a prime ideal in $A$
+    and let $e_i\in A$ be the point
+    whose coordinates are all zero except for a $1$ in the $i$th coordinate.
+    Since $\mf p\ne A$, there exists an index $i\in\{1,\dots,n\}$
+    and $x\in A_i$ which does not appear in the $i$th coordinate
+    of any point in $\mf p$
+    (since if $x$ appears in the $i$th coordinate then
+    $x e_i\in\mf p$, so if there is no such $x$ for any $i$
+    then $x e_i\in\mf p$ for all $i$ and $x\in A_i$,
+    and the points $x e_i$ generate $A$).
+    In particular, $x e_i\notin\mf p$.
+    Since $((1,\dots,1) - e_i)\cdot xe_i = (0,\dots,0)$,
+    $(1,\dots,1)-e_1\in\mf p$, which implies that
+    any point of $A$ with $0$ in the $i$th coordinate belongs to $\mf p$;
+    that is,
+    \begin{equation*}
+	\mf p = A_1\times\cdots\times A_{i-1}\times\mf q\times A_{i+1}
+	\times\cdots\times A_n
+    \end{equation*}
+    for some ideal $\mf q\subseteq A_i$, which is easily seen to be prime
+    by considering the points of $\mf p$ whose
+    only nonzero coordinate is the $i$th one.
+    By \Cref{prob:01-21}(iv), the subspace $X_i = V(\ker(\pi_i))\subseteq X$,
+    where $\pi_i$ is projection of $A$ onto $A_i$,
+    is homeomorphic to $\Spec(A_i)$,
+    and the characterization of prime ideals above shows that
+    each prime ideal is contained in one of the $X_i$s,
+    which shows that $X$ decomposes in the desired fashion.
+    \medskip
+
+    It is easy to see that (ii) and (iii) are equivalent
+    and that (ii) implies (i), so it suffices to prove that
+    (i) implies [].\todo{(i) implies (ii) or (iii)}
 \end{soln}
 
 \begin{problem}
@@ -1113,7 +1145,12 @@ Since \(\mathfrak a \subseteq r(\mathfrak a)\), this means that \(\mathfrak a = 
 \end{problem}
 
 \begin{soln}
-    \todo{sol 1.27}
+    I guess the problem is to show that $\mu$ is surjective.
+
+    Let $\mf m$ be a maximal ideal in $P(X)$
+    and suppose that, for each $x\in X$,
+    there exists $f_x\in\mf m$ such that $f_x(x)\ne 0$,
+    so that $\mf m\notin\mu(X)$.\todo{(sol 1.27) hm}
 \end{soln}
 
 
