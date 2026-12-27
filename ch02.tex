@@ -61,7 +61,9 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.5}
+    As an $A$-module, $A[x]$ is isomorphic to the direct sum of
+    countably many copies of $A$, which is flat by \Cref{prob:02-04}
+    because $A$ is flat.
 \end{soln}
 
 \begin{problem}
@@ -142,7 +144,10 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.10}
+    The induced homomorphism being surjective amounts to
+    $u(M) + \mf aN = N$, which by Corollary 2.7
+    (Nakayama's lemma applied to $N/u(M)$)
+    implies that $u(M) = N$.
 \end{soln}
 
 \begin{problem}
@@ -163,12 +168,23 @@
 
 \begin{problem}
     \label{prob:02-12}
-    Let $M$ be a finitely generated $A$-module and let $\phi\colon M \to A^n$ a surjective
-    homomorphism. Show that $\ker \phi$ is finitely generated.
+    Let $M$ be a finitely generated $A$-module an
+    let $\phi\colon M \to A^n$ a surjective homomorphism.
+    Show that $\ker \phi$ is finitely generated.
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.12}
+    Let $e_1,\dots,e_n\in A^n$ be a basis for $A^n$
+    and define $s\colon A^n\to M$ by choosing $s(e_i)$ such that
+    $\phi(s(e_i)) = e_i$ for $i=1,\dots,n$ and extending linearly.
+    Then, $s(A^n) + \ker\phi = M$ because $\phi$ is surjective,
+    and this sum is a direct sum because
+    if $s(x) + m = s(x') + m'$ for $x,x'\in A^n$ and $m,m'\in\ker\phi$, then
+    \begin{equation*}
+	x-x' = \phi(s(x-x')) = \phi(m-m') = 0
+    \end{equation*}
+    implies that $x=x'$, hence $m=m'$.
+    Therefore, $\ker\phi\cong M/s(A^n)$ is finitely generated.
 \end{soln}
 
 \begin{problem}
@@ -335,7 +351,12 @@
 
 \begin{problem}
     \label{prob:02-24}
-    
+    If $M$ is an $A$-module, the following are equivalent:
+    \begin{enumerate}[(i)]
+        \ii $M$ is flat.
+	\ii $\tor^A_n(M,N) = 0$ for all $n>0$ and all $A$-modules $N$.
+	\ii $\tor^A_1(M,N) = 0$ for all $A$-modules $N$.
+    \end{enumerate}
 \end{problem}
 
 \begin{soln}
@@ -344,7 +365,8 @@
 
 \begin{problem}
     \label{prob:02-25}
-    
+    Let $0\to N'\to N\to N''\to 0$ be an exact sequence, with $N''$ flat.
+    Then, $N'$ is flat if and only if $N$ is flat.
 \end{problem}
 
 \begin{soln}
@@ -353,7 +375,8 @@
 
 \begin{problem}
     \label{prob:02-26}
-    
+    Let $N$ be an $A$-module. Then, $N$ is flat if and only if
+    $\tor_1^A(A/\mf a,N) = 0$ for all finitely generated ideals $\mf a$ in $A$.
 \end{problem}
 
 \begin{soln}
@@ -362,7 +385,13 @@
 
 \begin{problem}
     \label{prob:02-27}
-    
+    A ring $A$ is \vocab{absolutely flat} if every $A$-module is flat.
+    Prove that the following are equivalent:
+    \begin{enumerate}[(i)]
+        \ii $A$ is absolutely flat.
+	\ii Every principal ideal is idempotent.
+	\ii Every finitely generated ideal is a direct summand of $A$.
+    \end{enumerate}
 \end{problem}
 
 \begin{soln}
@@ -371,9 +400,33 @@
 
 \begin{problem}
     \label{prob:02-28}
-    
+    Prove the following statements.
+    \begin{enumerate}[(i)]
+        \ii A Boolean ring is absolutely flat.
+	\ii A ring $A$ in which every element $x$ satisfies
+	$x^n = x$ for some $n > 1$ depending on $x$
+	(see \Cref{prob:01-07}) is absolutely flat.
+	\ii Every homomorphic image of an absolutely flat ring is flat.
+	\ii If a local ring is absolutely flat, then it is a field.
+	\ii If $A$ is absolutely flat,
+	then every non-unit in $A$ is a zero divisor.
+    \end{enumerate}
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.28}
+    (i) For a principal ideal $(e)$ in a Boolean ring,
+    $(e)^2 = (e^2) = (e)$, so by \Cref{prob:02-27},
+    Boolean rings are absolutely flat.
+
+    (ii) For a principal ideal $(x)$ in $A$,
+    $(x)^2 = (x^2)$ is on one hand obviously contained in $(x)$,
+    but on the other hand contains $x$ because $x = x^{n-2}\cdot x^2$,
+    so principal ideals in $A$ are idempotent.
+    Thus $A$ is absolutely flat by \Cref{prob:02-27} again.
+
+    (iii)
+
+    (iv) Let $A$ be a local ring with maximal ideal $\mf m$.
+
+    (v)
 \end{soln}
