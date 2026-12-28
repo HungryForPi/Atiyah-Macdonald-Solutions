@@ -313,7 +313,17 @@
 
 \begin{problem}
     \label{prob:02-20}
-    
+    Keeping the same notation as \Cref{prob:02-14},
+    let $N$ be any $A$-module.
+    Then $(M_i\tensor N, \mu_{ij}\tensor 1)$ is a direct system;
+    let $P = \dirlim (M_i\tensor N)$ be its direct limit.
+    For each $i\in I$, we have a homomorphism
+    $\mu_i\tensor 1\colon M_i\tensor N\to M\tensor N$,
+    hence by \Cref{prob:02-16} a homomorphism $\psi\colon P\to M\tensor N$.
+    Show that $\psi$ is an isomorphism, so that
+    \begin{equation*}
+        \dirlim (M_i\tensor N)\to (\dirlim M_i)\tensor N
+    \end{equation*}
 \end{problem}
 
 \begin{soln}
@@ -322,7 +332,17 @@
 
 \begin{problem}
     \label{prob:02-21}
-    
+    Let $(A_i)_{i\in I}$ be a family of rings indexed by a directed set $I$,
+    and for each pair $i\le j$ in $I$ let $\alpha_{ij}$ be
+    a ring homomorphism satisfying conditions (1) and (2) of \Cref{prob:02-14}.
+    Regarding each $A_i$ as a $\ZZ$-module, we can then form
+    the direct limit $A = \dirlim A_i$. Show that
+    $A$ inherits a ring structure from the $A_i$ so that
+    the mappings $A_i\to A$ are ring homomorphisms.
+    The ring $A$ is the \vocab{direct limit} of
+    the system $(A_i,\alpha_{ij})$.
+
+    Show that if $A = 0$, prove that $A_i = 0$ for some $i\in I$.
 \end{problem}
 
 \begin{soln}
@@ -331,7 +351,11 @@
 
 \begin{problem}
     \label{prob:02-22}
-    
+    Let $(A,\alpha_{ij})$ be a direct system of rings
+    and let $\mf N_i$ be the nilradical of $A_i$.
+    Show that $\dirlim N_i$ is the nilradical of $\dirlim A_i$.
+    Conclude that if each $A_i$ is an integral domain,
+    then $\dirlim A_i$ is an integral domain.
 \end{problem}
 
 \begin{soln}
@@ -340,7 +364,18 @@
 
 \begin{problem}
     \label{prob:02-23}
-    
+    Let $(B_\lambda)_{\lambda\in\Lambda}$ be a family of $A$-algebras.
+    For each finite subset $J\subseteq\Lambda$,
+    let $B_J$ denote the tensor product over $A$ of the $B_\lambda$
+    for $\lambda\in J$. If $J'$ is another finite subset of $\Lambda$
+    and $J\subseteq J'$, there is a canonical
+    $A$-algebra homomorphism $B_J\to B_{J'}$.
+    Let $B$ denote the direct limit of the rings $B_J$
+    as $J$ runs through all finite subsets of $\Lambda$.
+    The ring $B$ has a natural $A$-algebra structure for which
+    the homomorphisms $B_J\to B$ are $A$-algebra homomorphisms.
+    The $A$-algebra $B$ is the \vocab{tensor product}
+    of the family $(B_\lambda)_{\lambda\in\Lambda}$.
 \end{problem}
 
 \begin{soln}
