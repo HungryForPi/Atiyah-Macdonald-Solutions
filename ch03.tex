@@ -1,1 +1,533 @@
 \section{Chapter 3}
+
+\newcommand{\mcs}{multiplicatively closed subset}
+
+\begin{problem}
+    \label{prob:03-01}
+    Let $S$ be a multiplicatively closed subset of a ring $A$,
+    and let $M$ be a finitely generated $A$-module.
+    Prove that $S\inv M = 0$ if and only if there exists $s\in S$
+    such that $sM = 0$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-01}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-02}
+    Let $\mf a$ be an ideal of a ring $A$, and let $S = 1 + \mf a$.
+    Show that $S\inv\mf a$ is contained in the Jacobson radical of $S\inv A$.
+    Use this result and Nakayama's lemma to give a proof of Corollary 2.5
+    ($\mf aM = M$ implies there exists $x\in1 + \mf a$ such that $xM = 0$)
+    which does not depend on determinants.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-02}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-03}
+    Let $A$ be a ring, let $S$ and $T$ be two multiplicatively closed
+    subsets of $A$, and let $U$ be the image of $T$ in $S\inv A$.
+    Show that the rings $(ST)\inv A$ and $U\inv (S\inv A)$ are isomorphic.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-03}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-04}
+    Let $f\colon A\to B$ be a homomorphism of rings
+    and let $S$ be a multiplicatively closed subset of $A$.
+    Let $T = f(S)$. Show that $S\inv B$ and $T\inv B$ are isomorphic
+    as $S\inv A$-modules.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-04}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-05}
+    Let $A$ be a ring. Suppose that, for each prime ideal $\mf p$,
+    the local ring $A_{\mf p}$ has no nonzero nilpotent elements.
+    Show that $A$ has no nonzero nilpotent elements.
+    If each $A_{\mf p}$ is an integral domain,
+    is $A$ necessarily an integral domain?
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-05}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-06}
+    Let $A$ be a nonzero ring and let $\Sigma$ be the set of
+    all multiplicatively closed subsets $S$ of $A$ such that $0\notin S$.
+    Show that $S$ has maximal elements, and that $S\in\Sigma$ is maximal
+    if and only if $A - S$ is a minimal prime ideal of $A$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-06}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-07}
+    A multiplicatively closed subset $S$ of a ring $A$
+    is said to be \vocab{saturated} if $xy\in S$ implies $x,y\in S$.
+    Prove that
+    \begin{enumerate}[(i)]
+        \ii $S$ is saturated if and only if $A-S$ is a union of prime ideals.
+	\ii If $S$ is any multiplicatively closed subset of $A$,
+	there is a unique smallest multiplicatively closed subset $\ol S$
+	containing $S$, called the \vocab{saturation} of $S$,
+	and that $\ol S$ is the complement in $A$
+	of the union of the prime ideals which do not meet $S$.
+    \end{enumerate}
+    If $S = 1 + \mf a$, where $\mf a$ is an ideal of $A$, find $\ol S$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-07}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-08}
+    Let $S$, $T$ be \mcs{}s of $A$ such that $S\subseteq T$.
+    Let $\varphi\colon S\inv A\to T\inv A$ be the homomorphism
+    which maps each $a/s\in S\inv A$ to
+    $a/s$ considered as an element of $T\inv A$.
+    Show that the following statements are equivalent:
+    \begin{enumerate}[(i)]
+        \ii $\varphi$ is bijective.
+	\ii For each $t\in T$, $t/1$ is a unit in $S\inv A$.
+	\ii For each $t\in T$, there exists $x\in A$ such that $xt\in S$.
+	\ii $T$ is contained in the saturation of $S$ (see \Cref{prob:03-07}).
+	\ii Every prime ideal which meets $T$ also meets $S$.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-08}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-09}
+    The set $S_0$ of all non-zero-divisors in $A$
+    is a saturated multiplicatively closed subset of $A$.
+    Hence the set $D$ of zero divisors in $A$ is a union of prime ideals
+    (cf. \Cref{prob:01-14}). Show that every minimal prime ideal of $A$
+    is contained in $D$. The ring $S_0\inv A$ is called the
+    \vocab{total ring of fractions} of $A$. Prove that
+    \begin{enumerate}[(i)]
+        \ii $S_0$ is the largest multiplicatively closed subset of $A$
+	for which the homomorphism $A\to S_0\inv A$ is injective.
+	\ii Every element in $S_0\inv A$ is either a zero divisor or a unit.
+	\ii Every ring in which every non-unit is a zero divisor
+	is equal to its total ring of fractions
+	(i.e. $A\to S_0\inv A$ is bijective).
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-09}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-10}
+    Let $A$ be a ring.
+    \begin{enumerate}[(i)]
+	\ii If $A$ is absolutely flat (\Cref{prob:02-27}) and
+	$S$ is any multiplicatively closed subset of $A$,
+	then $S\inv A$ is absolutely flat.
+	\ii $A$ is absolutely flat if and only if $A_{\mf m}$
+	is a field for each maximal ideal $\mf m$.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-10}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-11}
+    Let $A$ be a ring. Prove that the following are equivalent.
+    \begin{enumerate}[(i)]
+        \ii $A/\mf N$ is absolutely flat.
+	\ii Every prime ideal of $A$ is maximal.
+	\ii $\Spec(A)$ is a $T_1$ space.
+	\ii $\Spec(A)$ is Hausdorff.
+    \end{enumerate}
+    If these conditions are satisfied, show that
+    $\Spec(A)$ is compact and totally disconnected.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-11}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-12}
+    Let $A$ be an integral domain and $M$ an $A$-module.
+    An element $x\in M$ is a \vocab{torsion element} of $M$
+    if its annihilator is nontrivial. Show that
+    the torsion elements of $M$ form a submodule of $M$,
+    called the \vocab{torsion submodule} of $M$ and denoted $T(M)$.
+    If $T(M) = 0$, the module $M$ is said to be \vocab{torsion-free}. Show that
+    \begin{enumerate}[(i)]
+        \ii If $M$ is any $A$-module, then $M/T(M)$ is torsion-free.
+	\ii If $f\colon M\to N$ is a module homomorphism, then
+	$f(T(M))\subseteq T(N)$.
+	\ii If $0\to M'\to M\to M''\to 0$ is an exact sequence, then
+	the sequence $0\to T(M')\to T(M)\to T(M'')$ is exact.
+	\ii If $M$ is any $A$-module, then $T(M)$ is the kernel
+	of the mapping $x\mapsto 1\tensor x$
+	of $M$ into $K\tensor_AM$, where $K$ is the field of fractions of $A$.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-12}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-13}
+    Let $S$ be a \mcs{} of an integral domain $A$.
+    In the notation of \Cref{prob:03-12}, show that $T(S\inv M) = S\inv(T(M))$.
+    Deduce that the following are equivalent:
+    \begin{enumerate}[(i)]
+        \ii $M$ is torsion-free.
+	\ii $M_{\mf p}$ is torsion-free for all prime ideals $\mf p$.
+	\ii $M_{\mf m}$ is torsion-free for all maximal ideals $\mf m$.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-13}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-14}
+    Let $M$ be an $A$-module and $\mf a$ an ideal of $A$.
+    Suppose that $M_{\mf m} = 0$ for all maximal ideals $\mf m\supseteq\mf a$.
+    Prove that $M = \mf aM$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-14}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-15}
+    Let $A$ be a ring, and let $F$ be the $A$-module $A^n$.
+    Show that every set of $n$ generators of $F$ is a basis of $F$.
+    Deduce that every set of generators of $F$ has at least $n$ elements.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-15}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-16}
+    Let $B$ be a flat $A$-algebra.
+    Then, the following conditions are equivalent:
+    \begin{enumerate}[(i)]
+	\ii $\mf a^{ec} = \mf a$ for all ideals $\mf a$ of $A$.
+	\ii $\Spec(B)\to\Spec(A)$ is surjective.
+	\ii For every maximal ideal $\mf m$ of $A$ we have $\mf m^e\ne(1)$.
+	\ii If $M$ is any nonzero $A$-module, then $M_B\ne 0$.
+	\ii For every $A$-module $M$, the mapping $x\mapsto1\tensor x$
+	of $M$ into $M_B$ is injective.
+    \end{enumerate}
+    If any (hence all) of these hold, $B$ is said to be
+    \vocab{faithfully flat} over $A$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-16}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-17}
+    Let $A\overset f\to B\overset g\to C$ be ring homomorphisms.
+    If $g\circ f$ is flat and $g$ is faithfully flat, then $f$ is flat.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-17}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-18}
+    Let $f\colon A\to B$ be a flat homomorphism of rings,
+    let $\mf q$ be a prime ideal of $B$, and let $\mf p = \mf q^c$.
+    Then, $f*\colon\Spec(B_{\mf p})\to\Spec(A_{\mf p})$ is surjective.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-18}
+\end{soln}
+
+\newcommand{\Supp}{\operatorname{Supp}}
+\begin{problem}
+    \label{prob:03-19}
+    Let $A$ be a ring and $M$ an $A$-module. The \vocab{support} of $M$
+    is defined to be the set $\Supp(M)$ of prime ideals $\mf p$ of $A$
+    such that $M_{\mf p}\ne 0$. Prove the following results:
+    \begin{enumerate}[(i)]
+        \ii $M\ne 0$ if and only if $\Supp(M)\ne 0$.
+	\ii $V(\mf a) = \Supp(A/\mf a)$.
+	\ii If $0\to M'\to M\to M''\to 0$ is an exact sequence,
+	then $\Supp(M) = \Supp(M')\cup\Supp(M'')$.
+	\ii If $M = \sum M_i$, then $\Supp(M) = \bigcup\Supp(M_i)$.
+	\ii If $M$ is finitely generated, then
+	$\Supp(M) = V(\operatorname{Ann}(M))$
+	(and is therefore a closed subset of $\Spec(A)$).
+	\ii If $M$, $N$ are finitely generated, then
+	$\Supp(M\tensor_A N) = \Supp(M)\cap\Supp(N)$.
+	\ii If $M$ is finitely generated and $\mf a$ is an ideal of $A$,
+	then $\Supp(M/\mf aM) = V(\mf a + \op{Ann}(M))$.
+	\ii If $f\colon A\to B$ is a ring homomorphism
+	and $M$ is a finitely generated $A$-module,
+	then $\Supp(B\tensor_A M) = {f^*}\inv(\Supp(M))$.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-19}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-20}
+    Let $f\colon A\to B$ be a ring homomorphism and
+    $f^*\colon\Spec(B)\to\Spec(A)$ the associated mapping. Show that
+    \begin{enumerate}[(i)]
+        \ii Every prime ideal of $A$ is a contracted ideal
+	if and only if $f^*$ is surjective.
+	\ii If every prime ideal of $B$ is an extended ideal,
+	then $f^*$ is injective.
+    \end{enumerate}
+    Is the converse of (ii) true?
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-20}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-21}
+    \begin{enumerate}[(i)]
+	\ii Let $A$ be a ring, $S$ a \mcs{} of $A$,
+	and $\varphi\colon A\to S\inv A$ the canonical homomorphism.
+	Show that $\varphi^*\colon\Spec(S\inv A)\to\Spec(A)$
+	is an embedding into $X = \Spec(A)$.
+	Let the image of this embedding be denoted by $S\inv X$.
+	In particular, if $f\in A$, the image of $\Spec(A_f)$ in $X$
+	is the basic open set $X_f$ (\Cref{prob:01-17}).
+	\ii Let $f\colon A\to B$ be a ring homomorphism.
+	Let $X = \Spec(A)$ and $Y = \Spec(B)$, and
+	let $f^*\colon Y\to X$ be the map associated with $f$.
+	Identifying $\Spec(S\inv A)$ with its canonical image $S\inv X$ in $X$,
+	and $\Spec(S\inv B)$ with its canonical image $S\inv Y$ in $Y$,
+	show that $S\inv f^*\colon \Spec(S\inv B)\to\Spec(S\inv A)$
+	is the restriction of $f^*$ to $S\inv Y$,
+	and that $S\inv Y = {f^*}\inv(S\inv X)$.
+	\ii Let $\mf a$ be an ideal of $A$
+	and let $\mf b = \mf a^e$ be its extension in $B$.
+	Let $\ol f\colon A/\mf a\to B/\mf b$ be
+	the homomorphism induced by $f$. If $\Spec(A/\mf a)$ is identified
+	with its canonical image $V(\mf a)$ in $X$
+	and $\Spec(B/\mf b)$ with its image $V(\mf b)$ in $Y$,
+	show that $\ol f^*$ is the restriction of $f^*$ to $V(\mf b)$.
+	\ii Let $\mf p$ be a prime ideal of $A$.
+	Take $S = A - \mf p$ in (ii) and then reduce mod $S\inv\mf p$
+	as in (iii). Deduce that the subspace ${f^*}\inv(\mf p)$ of $Y$
+	is naturally homeomorphic to
+	$\Spec(B_{\mf p}/\mf p/B_{\mf p}) = \Spec(k(\mf p)\tensor_A B)$,
+	where $k(\mf p)$ is the residue field of the local ring $A_{\mf p}$.
+	The space $\Spec(k(\mf p)\tensor_A B)$ is called
+	the \vocab{fiber} of $f^*$ over $\mf p$.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-21}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-22}
+    Let $A$ be a ring and $\mf p$ a prime ideal of $A$.
+    Then, the canonical image of $\Spec(A_{\mf p})$ in $\Spec(A)$
+    is equal to the intersection of all the
+    open neighborhoods of $\mf p$ in $\Spec(A)$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-22}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-23}
+    Let $A$ be a ring, let $X = \Spec(A)$, and let $U$ be
+    a basic open set in $X$.
+    \begin{enumerate}[(i)]
+        \ii If $U = X_f$, show that the ring $A(U) = A_f$
+	depends only on $U$ and not on $f$
+	(i.e. doesn't depend on the chosen representative of $U$).
+	\ii Let $U' = X_g$ be another basic open set
+	such that $U'\subseteq U$. Show that there is an equation
+	of the form $g^n = uf$ for some integer $n > 0$ and some $u\in A$,
+	and use this to define a homomorphism $\rho\colon A(U)\to A(U')$
+	by mapping $a/f^m$ to $au^m/g^{mn}$.
+	Show that $\rho$ depends only on $U$ and $U'$,
+	and use this to define a homomorphism $;r\colon A(U)\to A(U')$
+	by mapping $a/f^m$ to $au^m/g^{mn}$.
+	Show that $;r$ depends only on $U$ and $U'$.
+	This homomorphism is called the \vocab{restriction} homomorphism.
+	\ii If $U = U'$, then $\rho$ is the identity map.
+	\ii If $U\supseteq U'\supseteq U''$ are basic open sets in $X$,
+	then the diagram
+	\begin{equation*}
+	    \begin{tikzcd}
+		A(U)\arrow[rd]\arrow[rr]
+		&&A(U'')\\
+		&A(U')\arrow[ru]
+	    \end{tikzcd}
+	\end{equation*}
+	(in which the arrows are restriction homomorphisms) is commutative.
+	\ii Let $x = \mf p$ be a point of $X$. Show that
+	\begin{equation*}
+	    \dirlim_{U\ni x} A(U)\cong A_{\mf p}.
+	\end{equation*}
+    \end{enumerate}
+    Items (iii) and (iv) show that the assignment of $A(U)$
+    to each basic open set $U\subseteq X$
+    and the restriction homomorphisms $\rho$
+    constitute a presheaf of rings on the basis of open sets $(X_f)_{f\in A}$.
+    Item (v) says that the stalk of this presheaf
+    above a point $x\in X$ is the corresponding local ring $A_{\mf p}$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-23}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-24}
+    Show that the presheaf of \Cref{prob:03-23} has the following property.
+    Let $(U_i)_{i\in I}$ be a covering of $X$ by basic open sets.
+    For each $i\in I$, let $s_i\in A(U_i)$ be such that
+    for each pair of indices $i,j\in I$, the images of $s_i$ and $s_j$
+    in $A(U_i\cap U_j)$ are equal. Then, there exists a unique
+    $s\in A = A(X)$ whose image in $A(U_i)$ is $s_i$, for all $i\in I$.
+    (This proves that the presheaf satisfies the gluing condition,
+    one of the two conditions necessary to show that it is a sheaf.)
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-24}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-25}
+    Let $f\colon A\to B$, $g\colon A\to C$ be ring homomorphisms
+    and let $h\colon A\to B\tensor_A C$ be defined by
+    $h(x) = f(x)\tensor g(x)$. Let $X$, $Y$, $Z$, $T$ be the prime spectra
+    of $A$, $B$, $C$, $B\tensor_A C$ respectively.
+    Then, $h^*(T) = f^*(Y)\cap g^*(Z)$.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-25}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-26}
+    Let $(B_\alpha,g_{\alpha\beta})$ be a direct system of rings
+    and $B$ the direct limit. For each $\alpha$, let
+    $f_\alpha\colon A\to B_\alpha$ be a ring homomorphism such that
+    $g_{\alpha\beta}\circ f_\alpha = f_\beta$ whenever $\alpha\le\beta$
+    (i.e. the $B_\alpha$ form a direct system of $A$-algebras.)
+    The $f_\alpha$ induce $f\colon A\to B$. Show that
+    \begin{equation*}
+	f^*(\Spec(B)) = \bigcap_{\alpha} f^*_\alpha(\Spec(B_\alpha)).
+    \end{equation*}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-26}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-27}
+    \begin{enumerate}[(i)]
+        \ii Let $f_\alpha\colon A\to B_\alpha$ be any family of $A$-algebras
+	and let $f\colon A\to B$ be their tensor product over $A$. Then
+	\begin{equation*}
+	    f^*(\Spec(B)) = \bigcap_\alpha f^*(\Spec(B_\alpha)).
+	\end{equation*}
+	\ii Let $f_\alpha\colon A\to B_\alpha$ be
+	any finite family of $A$-algebras and let $B = \prod_\alpha B_\alpha$.
+	Define $f\colon A\to B$ by $f(x) = (f_\alpha(x))$.
+	Then $f^*(\Spec(B)) = \bigcup_\alpha f^*_\alpha(\Spec(B_\alpha))$.
+	\ii Hence the subsets of $X = \Spec(A)$ of the form $f^*(\Spec(B))$,
+	where $f\colon A\to B$ is a ring homomorphism, satisfy the axioms
+	for closed sets in a topological space.
+	The associated topology is the \vocab{constructible topology} on $X$.
+	It is finer than the Zariski topology.
+	\ii Let $X_C$ denote the set $X$ endowed with
+	the constructible topology. Show that $X$ is quasi-compact.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-27}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-28}
+    \begin{enumerate}[(i)]
+        \ii For each $g\in A$, the set $X_g$ is both open and closed
+	in the constructible topology.
+	\ii Let $C'$ denote the smallest topology on $X$
+	for which the sets $X_g$ are both open and closed,
+	and let $X_{C'}$ denote the set $X$ endowed with this topology.
+	Show that $X_{C'}$ is Hausdorff.
+	\ii Deduce that the identity mapping $X_C\to X_{C'}$
+	is a homeomorphism. Hence a subset $E$ of $X$
+	is of the form $f^*(\Spec(B))$ for some $f\colon A\to B$
+	if and only if it is closed in the topology $C'$.
+	\ii The topological space $X_C$ is
+	compact, Hausdorff, and totally disconnected.
+    \end{enumerate}
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-28}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-29}
+    Let $f\colon A\to B$ be a ring homomorphism.
+    Show that $f^*\colon\Spec(B)\to\Spec(A)$ is a continuous, closed mapping
+    for a constructible topology.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-29}
+\end{soln}
+
+\begin{problem}
+    \label{prob:03-30}
+    Show that the Zariski topology and the constructible topology on $\Spec(A)$
+    are the same if and only if $A/\mf N$ is absolutely flat.
+\end{problem}
+
+\begin{soln}
+    \todo{sol 03-30}
+\end{soln}
