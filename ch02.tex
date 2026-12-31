@@ -21,7 +21,50 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.2}
+    We make use of the following fact:
+    \begin{lemma}
+        \label{lem:02-02:a-tensor-M-is-aM}
+        If $\mf{a}$ is an ideal and $M$ is an $A$-module, then $\mf{a} \tensor_A M \cong \mf{a}M$
+        by the map that sends $a \tensor m$ to $am$.
+    \end{lemma}
+    \begin{proof}
+        Consider the map $\mf{a} \times M \to \mf{a}M$ sending $(a,m) \mapsto am$. It is $A$-linear in each factor,
+        so induces a surjective $A$-linear map $f: \mf{a} \tensor M \to \mf{a}M$ that satisfies $f(a \tensor m) = am$.
+
+        Let $u \in \ker{f}$. Then $f(u) = f(\sum_i (a_i \tensor m_i)) = \sum_i a_i m_i = 0$,
+        and therefore
+        \[
+            u = \sum_i (a_i \tensor m_i) = \sum_i (1 \tensor a_i m_i) = 1 \tensor (\sum_i a_i m_i) = 0.
+        \]
+        Hence $f$ is injective as well, and there is an isomorphism $\mf{a} \tensor M \cong \mf{a}M$ associating
+        $a \tensor m$ with $am$.
+    \end{proof}
+    Consider the short exact sequence
+    \[
+        \begin{tikzcd}
+            0 & {\mf{a}} & A & {A/\mf{a}} & 0
+            \arrow[from=1-1, to=1-2]
+            \arrow["i", from=1-2, to=1-3]
+            \arrow["\pi", from=1-3, to=1-4]
+            \arrow[from=1-4, to=1-5]
+        \end{tikzcd}
+    \]
+    where $i: \mf{a} \to A$ is the inclusion map, and $\pi: A \to A/\mf{a}$ is the projection.
+    Tensoring with $M$, we have the sequence
+    \[
+        \begin{tikzcd}
+            0 & {\mf{a} \tensor M} & {A \tensor M} & {A/\mf{a} \tensor M} & 0
+            \arrow[from=1-1, to=1-2]
+            \arrow["{i \tensor 1}", from=1-2, to=1-3]
+            \arrow["{\pi \tensor 1}", from=1-3, to=1-4]
+            \arrow[from=1-4, to=1-5]
+        \end{tikzcd}
+    \]
+    and by Proposition 2.18, it remains to verify that $i \tensor 1$ is injective. Indeed,
+    $(i \tensor 1)(a \tensor m) = i(a) \tensor m = a \tensor m$, so $(i \tensor 1)(\sum_i a_i \tensor m_i) = 0$
+    if and only if $\sum_i a_i \tensor m_i = 0$. Hence $(i \tensor 1)$ is injective, so the sequence is exact.
+    By the above lemma, we may associate $\mf{a} \tensor M$ with $\mf{a}M$ and $A \tensor M$ with $M$,
+    so there is an isomorphism $M/\mf{a}M \cong A/\mf{a} \tensor M$.
 \end{soln}
 
 \begin{problem}
@@ -51,7 +94,48 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.4}
+    ($\implies$): Suppose there exists an $i \in I$ such that $M_i$ is not flat.
+    Then, there exist $A$-modules $N'$ and $N$ such that $f: N' \to N$ is injective
+    but $f\tensor 1_{M_i}: N' \tensor M_i \to N \tensor M_i$ is not.
+    Tensoring with $M$, we obtain a function
+    \[
+        (f \tensor 1_{M}): N' \tensor M \to N \tensor M,
+    \]
+    and it remains to show that it is not injective. 
+    Let $M_i'$ be the direct sum of each $M_j$ except $M_i$, so that $M = M_i' \oplus M_i$.
+    By the natural isomorphisms
+    \[
+        N' \tensor M \cong (N' \tensor M_i') \oplus (N' \tensor M_i), \quad N \tensor M \cong (N \tensor M_i') \oplus (N \tensor M_i) 
+    \]
+    we are able to conclude that $f \tensor 1_M$ is not injective, as it contains a copy
+    of $\ker(f \tensor 1_{M_i})$. Hence $M$ is not flat.
+    
+    ($\impliedby$): First, we show that it is true for finite direct sums. Using the fact that
+    \[
+        M_1 \oplus \cdots \oplus M_{n-1} \oplus M_n \cong (M_1 \oplus \cdots \oplus M_{n-1}) \oplus M_n,
+    \]
+    it suffices to show the case for $n = 2$, where the result follows by (trivial) induction.
+
+    Suppose $M_1$ and $M_2$ are flat $A$-modules.
+    Let $N'$ and $N$ be $A$-modules, and suppose $f: N' \to N$ is injective. Then, both
+    $f \tensor 1_{M_1}: N' \tensor M_1 \to N\tensor M_1$ and $f \tensor 1_{M_2}: N' \tensor M_2 \to N \tensor M_2$
+    are injective, and by the natural isomorphisms
+    \[
+        N' \tensor (M_1 \oplus M_2) \cong (N' \tensor M_1) \oplus (N' \tensor M_2), \quad N \tensor (M_1 \oplus M_2) \cong (N \tensor M_1) \oplus (N \tensor M_2)
+    \]
+    we conclude that $f \tensor 1: N' \tensor (M_1 \oplus M_2) \to N \tensor (M_1 \oplus M_2)$ is 
+    the direct sum of injective functions, thus is injective.
+
+    Suppose $M$ is not flat. There exist $A$-modules $N'$ and $N$ and an injective map $f: N' \to N$
+    such that $f \tensor 1_M : N' \tensor M \to N\tensor M$ is not injective. Let $u \in \ker(f \tensor 1)$
+    be nonzero. It is the sum of elements of the form $x_j' \tensor m_j$, and each $m_j \in M$ is nonzero
+    for only finitely many $i \in I$. Let $I' \subseteq I$ be the (finite) collection of indices 
+    for which some $m_j$ has nonzero $M_i$ component, and
+    let $M' = \bigoplus_{i \in I'} M_i$. 
+    
+    Then $u$ is nonzero as an element of $N' \tensor M'$,
+    yet is contained in the kernel of $(f \tensor 1_{M'}): N' \tensor M' \to N \tensor M'$, because $M$ is the direct sum of $M'$ and its direct sum complement.
+    Hence $M'$ is not flat, so by the finite case above there exists some $i \in I'$ such that $M_i$ is not flat. This proves the desired result.
 \end{soln}
 
 \begin{problem}
@@ -79,7 +163,22 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.6}
+    \todo{i dont rly wanna type up polynomial multiplication so someone else has to}
+
+    Consider the map $A[x] \times M \to M[x]$ sending $(p(x), m) \mapsto p(x)m$.
+    Because $M[x]$ is an $A[x]$-module, it is $A$-linear in both factors, and descends to an $A$-linear map
+    $\Phi: A[x] \tensor M \to M[x]$ satisfying $\Phi(p(x) \tensor m) = p(x)m$.
+
+    Let $\Psi: M[x] \to A[x] \tensor M$ be the map sending $\sum_{i=0}^r m_i x^i \mapsto \sum_{i=0}^r x^i \tensor m_i$,
+    which is $A$-linear as $x^i \tensor am_i = a(x^i \tensor m_i)$. Then,
+    \[
+        (\Psi \circ \Phi)\left(\sum_i a_i x^i \tensor m\right) = \Psi\left(\sum_i (a_i m) x^i\right) = \sum_i x^i \tensor (a_im) = \sum_i a_i x^i \tensor m
+    \]
+    and
+    \[
+        (\Phi \circ \Psi)\left(\sum_i m_i x^i\right) = \Phi\left(\sum_i x^i \tensor m_i\right) = \sum_i \Phi(x^i \tensor m_i) = \sum_i m_i x^i 
+    \]
+    so both $\Psi \circ \Phi$ and $\Phi \circ \Psi$ are the identity, thus $M[x] \cong A[x] \tensor_A M$.
 \end{soln}
 
 \begin{problem}
@@ -90,7 +189,17 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.7}
+    $(A/\mf{p})[x]$ is an integral domain, so the kernel of the homomorphism
+    $\phi: A[x] \to (A/\mf{p})[x]$ reducing coefficients modulo $\mf{p}$ is a prime ideal.
+    We claim that $\ker \phi = \mf{p}[x]$. The reverse inclusion is trivial, and if $f \in \ker \phi$,
+    then the coefficients of $f$ are all in $\mf{p}$, with which it follows that $f \in \mf{p}[x]$.
+    Hence $\mf{p}[x] = \ker \phi$, so $\mf{p}[x]$ is a prime ideal.
+
+    It does not follow that if $\mf{m}$ is a maximal ideal in $A$, then $\mf{m}[x]$ 
+    is a maximal ideal in $A[x]$. Consider $A = \mathbb{Z}$, and $\mf{m} = p\mathbb{Z}$
+    for a prime number $p$. Then $\mathbb{Z}/p\mathbb{Z}$ is a field, so $p\mathbb{Z}$
+    is a maximal ideal. However, $\mathbb{Z}[x]/(p\mathbb{Z}[x]) \cong (\mathbb{Z}/p\mathbb{Z})[x]$, 
+    which is not a field. Hence $p\mathbb{Z}[x]$ is not maximal.
 \end{soln}
 
 \begin{problem}
@@ -154,7 +263,7 @@
     \label{prob:02-11}
     Let $A$ be a nonzero ring.
     \begin{enumerate}[(i)]
-        \ii If $A^m \cong A^n$, then $m = n$.
+    \ii If $A^m \cong A^n$, then $m = n$.
 	\ii If $\phi\colon A^m \to A^n$ is surjective, then $m \geq n$.
 	\ii If $\phi\colon A^m \to A^n$ is injective,
 	is it always the case that $m \leq n$?
@@ -163,12 +272,44 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.11}
+    \begin{enumerate}[(i)]
+    \ii Because $A$ is nonzero, there exists some maximal ideal $\mf{m} \subset A$.
+    Tensor with $(A/\mf{m})$, so that $(A/\mf{m}) \tensor A^m \cong (A/\mf{m}) \tensor A^n$.
+    By \Cref{prob:02-02}, $(A/\mf{m}) \tensor A^m \cong A^m/\mf{m}A^m = (A/\mf{m}A)^m$, and
+    $(A/\mf{m})\tensor A^n \cong (A/\mf{m}A)^n$. As two finite-dimensional vector spaces are
+    isomorphic if and only if they have the same dimension, it follows that $m = n$.
+
+    \ii We form the exact sequence
+    \[
+        \begin{tikzcd}
+            {\ker\phi} & {A^m} & {A^n} & 0
+            \arrow["i", from=1-1, to=1-2]
+            \arrow["\phi", from=1-2, to=1-3]
+            \arrow[from=1-3, to=1-4]
+        \end{tikzcd}
+    \]
+    where $i: \phi \to A^m$ is the inclusion map. By Proposition 2.18, the sequence
+    \[
+        \begin{tikzcd}
+            {\ker\phi \tensor (A/\mf{m})} & {A^m \tensor (A/\mf{m})} & {A^n\tensor (A/\mf{m})} & 0
+            \arrow["{i\tensor 1}", from=1-1, to=1-2]
+            \arrow["{\phi\tensor 1}", from=1-2, to=1-3]
+            \arrow[from=1-3, to=1-4]
+        \end{tikzcd}
+    \]
+    obtained by tensoring with $(A/\mf{m})$ is exact, so $\phi \tensor 1$ is a surjective $A$-module homomorphism $A^m \tensor (A/\mf{m}) \to A^n \tensor (A/\mf{m})$.
+    By \Cref{prob:02-02}, we have that $A^m \tensor (A/\mf{m}) \cong A^m/\mf{m}A^m = (A/\mf{m}A)^m$, and $A^n \tensor (A/\mf{m}) \cong (A/\mf{m}A)^n$.
+    The induced surjection $(A/\mf{m}A)^m \to (A/\mf{m}A)^n$ is an $(A/\mf{m})$-module homomorphism, as both modules are annihilated by $\mf{m}$.
+    It follows that $(A/\mf{m}A)^m \to (A/\mf{m}A)^n$ is a surjective linear map between finite dimensional vector spaces, 
+    so $m = \dim (A/\mf{m}A)^m \geq \dim (A/\mf{m}A)^n = n$.
+
+    \ii \todo{adjoint matrix slop that i need to write}
+    \end{enumerate}
 \end{soln}
 
 \begin{problem}
     \label{prob:02-12}
-    Let $M$ be a finitely generated $A$-module an
+    Let $M$ be a finitely generated $A$-module and
     let $\phi\colon M \to A^n$ a surjective homomorphism.
     Show that $\ker \phi$ is finitely generated.
 \end{problem}
