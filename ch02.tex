@@ -502,8 +502,9 @@ As such, the direct limit satisfies our property. Let us now show that it is cha
     In particular, any $A$-module is the direct limit of its finitely generated submodules.
 \end{problem}
 
-\begin{soln}
-    \todo{sol 2.17}
+\begin{soln} Let us first show that \(\sum M_i = \bigcup M_i\). Note that \(M_i \subseteq \sum M_i\) for each \(i\), and hence we have \(\bigcup M_i \subseteq \sum M_i\). On the other hand, an element of \(\sum M_i\) have the form \(\sum_{j \in J} x_j\), where \(x_j \in M_j\) and \(J \subseteq I\) is finite. As such, we can find some \(k \in I\) such that \(j \leq k\) for all \(j \in J\). Since each \(\mu_{jk}\!: M_j \to M_k\) is an embedding, we have that \(\sum_{j \in J}x_j \in M_k\). This gives us the reverse inclusion \(\sum M_i \subseteq \bigcup M_i\).
+
+Now let us show that \(\dirlim M_i = \sum M_i\). Let \(N\) be some other \(A\)-module along with homomorphisms \(\alpha_i\!: M_i \to N\) for each \(i \in I\) such that \(\alpha_i = \alpha_j \circ \mu_{ij}\) whenever \(i \leq j\). Then we can define the homomorphism \(\alpha\!: \sum M_i \to N\) by \(\alpha(x_i) = \alpha_i(x_i)\) and extending linearly. By definition it is the unique such map \(\alpha\!: \sum M_i \to N\) such that \(\alpha_i = \alpha \circ \mu_{ij}\), and hence by \Cref{prob:02-16}, \(\sum M_i \cong \dirlim M_i\). 
 \end{soln}
 
 \begin{problem}
@@ -568,12 +569,11 @@ and so \(\ker \psi \subseteq \img \phi\). Thus \(\img \phi = \ker \psi\), giving
     hence by \Cref{prob:02-16} a homomorphism $\psi\colon P\to M\tensor N$.
     Show that $\psi$ is an isomorphism, so that
     \begin{equation*}
-        \dirlim (M_i\tensor N)\to (\dirlim M_i)\tensor N
+        \dirlim (M_i\tensor N) \cong (\dirlim M_i)\tensor N
     \end{equation*}
 \end{problem}
 
-\begin{soln}
-    \todo{sol 2.20}
+\begin{soln} \todo{sol 2.20}
 \end{soln}
 
 \begin{problem}
