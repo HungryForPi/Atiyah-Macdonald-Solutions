@@ -213,7 +213,21 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.8}
+    (i) Let $P'\to P$ be an injective homomorphism of $A$-modules.
+    Since $M$ is flat, $P'\tensor_A M\to P\tensor_A M$
+    remains injective, and since $N$ is flat,
+    $P'\tensor_A M\tensor_A N\to P\tensor_A M\tensor_A N$ is also injective.
+    Since the tensor product is associative,
+    this implies that tensoring with $M\tensor_A N$
+    preserves injectivity, i.e. $M\tensor_A N$ is flat.
+
+    (ii) Let $M'\to M$ be an injective homomorphism of $A$-modules.
+    Since $B$ is a flat $A$-algebra, $B\tensor_A M'\to B\tensor_A M$
+    is injective. Then, flatness of $N$ implies
+    \begin{equation*}
+	(B\tensor_A M')\tensor_B N\to (B\tensor_A M)\tensor_B N
+    \end{equation*}
+    is also injective.
 \end{soln}
 
 \begin{problem}
@@ -228,7 +242,7 @@
     and denote the maps $M'\to M$ and $M\to M''$
     in the short exact sequence by $i$ and $q$ respectively.
     Since $q$ is surjective, there exist elements
-    $f'_1,\dots,f'_n\in M$ such that $q(f'_i) = f_i$ for $i=1,\dots,n$.
+    $f'_1,\dots,f'_n\in M$ such that $q(f'_j) = f_j$ for $j=1,\dots,n$.
     Let $a_1,\dots,a_n\in A$ be such that
     \begin{equation*}
         a_1f_1 + \cdots + a_nf_n = q(m),
@@ -389,7 +403,7 @@
     \sum_{j \in J} x_j
 \end{equation*}
 where \(x_j \in M_j\) and \(J\subseteq I\) is a finite subset. We wish to describe its image under \(\mu\), as every element of \(M\) arises in this fashion. Since \(J\) is finite, we can find an upper bound \(i\) for \(J\), that is, \(i \in I\) such that \(j \leq i\) for all \(j \in J\). Thus for each \(j \in J\), \(\mu_{ji}(x_j) \in M_i\), and we have \begin{equation*}
-    \sum_{j \in J}x_j - \sum_{j \in J}\mu{ji}(x_j) = \sum_{j \in J}(x_j - \mu_{ji}(x_j)) \in D
+    \sum_{j \in J}x_j - \sum_{j \in J}\mu_{ji}(x_j) = \sum_{j \in J}(x_j - \mu_{ji}(x_j)) \in D
 \end{equation*}
 and so \begin{equation*}
     \mu\left(\sum_{j \in J}x_j\right) = \mu\left(\sum_{j \in J}\mu_{ji}(x_i)\right) = \mu_j(x_j),
@@ -534,7 +548,7 @@ and so \(\ker \psi \subseteq \img \phi\). Thus \(\img \phi = \ker \psi\), giving
     The ring $A$ is the \vocab{direct limit} of
     the system $(A_i,\alpha_{ij})$.
 
-    Show that if $A = 0$, prove that $A_i = 0$ for some $i\in I$.
+    If $A = 0$, prove that $A_i = 0$ for some $i\in I$.
 \end{problem}
 
 \begin{soln}
