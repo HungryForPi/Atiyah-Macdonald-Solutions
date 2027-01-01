@@ -163,22 +163,62 @@
 \end{problem}
 
 \begin{soln}
-    \todo{i dont rly wanna type up polynomial multiplication so someone else has to}
+    Since $M[x]$ is isomorphic to $M^\NN$ as an $A$-module,
+    it remains to show that multiplication defines an $A$-bilinear map
+    $A[x]\times M[x]\to M[x]$ which is associative.
+    Multiplication by $p(x) = a_0 + a_1x + \cdots + a_dx^d$
+    is defined for elements $m$ of $M\subseteq M[x]$ by
+    \begin{equation*}
+	p(x)m = a_0mx + a_1mx^{1} + \cdots + a_dmx^{d},
+    \end{equation*}
+    and defined for a generic element $m_0 + m_1x + \cdots + m_rx^r\in M[x]$
+    by extending linearly. In this way it is obvious that
+    multiplication by polynomials distributes over addition in $M[x]$.
+    Furthermore, for $p(x),q(x)\in A[x]$ and $m\in M$,
+    $(p(x)+q(x))m = p(x)m + q(x)m$, so multiplication distributes over
+    addition in $A[x]$ too. Since $A$-linearity in each coordinate is obvious,
+    this proves that multiplication is $A$-bilinear.
+    Lastly, we need to show that
+    $(p(x)q(x))m = p(x)(q(x)m)$ for any $m\in M[x]$;
+    in this case, we may assume that $p(x)$ and $q(x)$ are both monomials
+    and that $m\in M$ by linearity, whence the desired equality,
+    $(x^jx^k)m = x^j(x^km)$, is obvious.
 
     Consider the map $A[x] \times M \to M[x]$ sending $(p(x), m) \mapsto p(x)m$.
-    Because $M[x]$ is an $A[x]$-module, it is $A$-linear in both factors, and descends to an $A$-linear map
-    $\Phi: A[x] \tensor M \to M[x]$ satisfying $\Phi(p(x) \tensor m) = p(x)m$.
+    Because $M[x]$ is an $A[x]$-module, this map is $A$-linear in both factors, so it descends to the $A$-linear map
+    $\Phi: A[x] \tensor M \to M[x]$ given by $\Phi(p(x) \tensor m) = p(x)m$.
+    Let $\Psi: M[x] \to A[x] \tensor M$ be the
+    $A$-module homomorphism sending
+    $\sum_{i=0}^r m_i x^i \mapsto \sum_{i=0}^r x^i \tensor m_i$.
 
-    Let $\Psi: M[x] \to A[x] \tensor M$ be the map sending $\sum_{i=0}^r m_i x^i \mapsto \sum_{i=0}^r x^i \tensor m_i$,
-    which is $A$-linear as $x^i \tensor am_i = a(x^i \tensor m_i)$. Then,
+    Any element of $A[x]\tensor_A M$ can be written as
+    \begin{equation*}
+	\sum_{i=0}^\infty x^i\tensor m_i
+    \end{equation*}
+    where all but finitely many of the $m_i\in M$ are zero;
+    this is because for any element
+    \begin{equation*}
+	\sum_{j=1}^n p_j(x)\tensor n_j\in A[x]\tensor_A M,
+    \end{equation*}
+    we can use linearity in the first coordinate
+    to separate out the monomials in the $p_j$s
+    and move any scalars to the second coordinate
+    (so the sum consists of terms of the form $x^i\tensor m_i$),
+    and then use linearity in the second coordinate
+    to recombine addends with matching first coordinate
+    (so each monomial $x^i$ appears at most once among the addends).
+    This lets us check that $\Psi$ and $\Phi$ are mutually inverse:
     \[
-        (\Psi \circ \Phi)\left(\sum_i a_i x^i \tensor m\right) = \Psi\left(\sum_i (a_i m) x^i\right) = \sum_i x^i \tensor (a_im) = \sum_i a_i x^i \tensor m
+        (\Psi \circ \Phi)\left(\sum_i x^i \tensor m_i\right)
+	= \Psi\left(\sum_i m_i x^i\right)
+	= \sum_i x^i \tensor m_i
     \]
     and
     \[
-        (\Phi \circ \Psi)\left(\sum_i m_i x^i\right) = \Phi\left(\sum_i x^i \tensor m_i\right) = \sum_i \Phi(x^i \tensor m_i) = \sum_i m_i x^i 
+        (\Phi \circ \Psi)\left(\sum_i m_i x^i\right) = \Phi\left(\sum_i x^i \tensor m_i\right) = \sum_i \Phi(x^i \tensor m_i) = \sum_i m_i x^i.
     \]
-    so both $\Psi \circ \Phi$ and $\Phi \circ \Psi$ are the identity, thus $M[x] \cong A[x] \tensor_A M$.
+    Thus $\Phi$ and $\Psi$ are isomorphisms, i.e.
+    $M[x] \cong A[x] \tensor_A M$.
 \end{soln}
 
 \begin{problem}
@@ -227,7 +267,7 @@
     \begin{equation*}
 	(B\tensor_A M')\tensor_B N\to (B\tensor_A M)\tensor_B N
     \end{equation*}
-    is also injective.
+    is also injective.\todo{ finish}
 \end{soln}
 
 \begin{problem}
