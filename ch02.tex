@@ -60,7 +60,7 @@
             \arrow[from=1-4, to=1-5]
         \end{tikzcd}
     \]
-    and by Proposition 2.18, it remains to verify that $i \tensor 1$ is injective. Indeed,
+    and by \cite[2.18]{AM69}, it remains to verify that $i \tensor 1$ is injective. Indeed,
     $(i \tensor 1)(a \tensor m) = i(a) \tensor m = a \tensor m$, so $(i \tensor 1)(\sum_i a_i \tensor m_i) = 0$
     if and only if $\sum_i a_i \tensor m_i = 0$. Hence $(i \tensor 1)$ is injective, so the sequence is exact.
     By the above lemma, we may associate $\mf{a} \tensor M$ with $\mf{a}M$ and $A \tensor M$ with $M$,
@@ -262,12 +262,17 @@
     preserves injectivity, i.e. $M\tensor_A N$ is flat.
 
     (ii) Let $M'\to M$ be an injective homomorphism of $A$-modules.
-    Since $B$ is a flat $A$-algebra, $B\tensor_A M'\to B\tensor_A M$
+    Since $B$ is a flat $A$-algebra, $M' \tensor_A B\to M\tensor_A B$
     is injective. Then, flatness of $N$ implies
     \begin{equation*}
-	(B\tensor_A M')\tensor_B N\to (B\tensor_A M)\tensor_B N
+	(M'\tensor_A B)\tensor_B N\to (M\tensor_A B)\tensor_B N
     \end{equation*}
-    is also injective.\todo{ finish}
+    is also injective. By \cite[2.15]{AM69}, the domain and codomain
+    are respectively canonically isomorphic to
+    $M'\tensor_A(B\tensor_B N) \cong M'\tensor_A N$
+    and $M\tensor_A(B\tensor_B N)\cong M\tensor_A N$,
+    so the induced map $M'\tensor_AN\to M\tensor_AN$
+    is injective, meaning $N$ is flat as an $A$-module.
 \end{soln}
 
 \begin{problem}
@@ -308,7 +313,7 @@
 
 \begin{soln}
     The induced homomorphism being surjective amounts to
-    $u(M) + \mf aN = N$, which by Corollary 2.7
+    $u(M) + \mf aN = N$, which by \cite[2.7]{AM69}
     (Nakayama's lemma applied to $N/u(M)$)
     implies that $u(M) = N$.
 \end{soln}
@@ -342,7 +347,7 @@
             \arrow[from=1-3, to=1-4]
         \end{tikzcd}
     \]
-    where $i: \phi \to A^m$ is the inclusion map. By Proposition 2.18, the sequence
+    where $i: \phi \to A^m$ is the inclusion map. By \cite[2.18]{AM69}, the sequence
     \[
         \begin{tikzcd}
             {\ker\phi \tensor (A/\mf{m})} & {A^m \tensor (A/\mf{m})} & {A^n\tensor (A/\mf{m})} & 0
@@ -803,13 +808,13 @@ and so \(\ker \psi \subseteq \img \phi\). Thus \(\img \phi = \ker \psi\), giving
 
     \begin{remark}
 	\label{rmk:02-27:weibel-3-1-3}
-	This argument in fact applies to show that
-	all ideals in $A$ are idempotent,
-	as well as more generally to prove
+	This argument in fact applies to show that all ideals in $A$
+	are idempotent, as well as more generally to prove
 	\begin{equation*}
 	    \tor_1^A(A/I, A/J)\cong\frac{I\cap J}{IJ}
 	\end{equation*}
-	for any ring $A$ and ideals $I,J\in A$ (Weibel's Exercise 3.1.3).
+	for any ring $A$ and ideals $I,J\in A$
+	(see \cite[Exercise 3.1.3]{Weibel94}).
     \end{remark}
 
     \emph{(ii) implies (iii)}. For any $x\in A$, since $(x)$ is idempotent,
