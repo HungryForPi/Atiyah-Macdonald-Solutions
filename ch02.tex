@@ -426,9 +426,7 @@
     From the construction it is clear that $\mu_i = \mu_j \circ \mu_{ij}$ whenever $i \leq j$.
 \end{problem}
 
-\begin{soln}
-    \todo{sol 2.14}
-\end{soln}
+\emph{no solution needed.}\hfill{}$\square$
 
 \begin{problem}
     \label{prob:02-15}
@@ -592,20 +590,52 @@ and so \(\ker \psi \subseteq \img \phi\). Thus \(\img \phi = \ker \psi\), giving
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.21}
+    For two elements $a,b\in A$,
+    there exist $i,j\in I$, $a'\in A_i$, and $b'\in A_j$
+    such that $a = \mu_i(a')$ and $b = \mu_j(b')$, by \Cref{prob:02-15}.
+    Let $k\in I$ be an index such that $i\le k$ and $j\le k$,
+    so that $a = \mu_k(\mu_{ik}(a'))$ and $b = \mu_k(\mu_{jk}(b'))$.
+    Then, define
+    \begin{equation*}
+	ab = \mu_k\Big(\mu_{ik}(a')\cdot \mu_{jk}(b')\Big).
+    \end{equation*}
+    This is bilinear and associative because
+    multiplication in $A_k$ is bilinear and associative,
+    and the unit of multiplication in $A$ is $\mu_i(1)$
+    for any $i\in I$ (the choice of $i$ does not matter because
+    $\mu_{ij}$ sends $1\in A_i$ to $1\in A_j$). Thus, $A$ inherits
+    a ring structure from the direct system $(A_i,\mu_{ij})$.
+
+    If $A = 0$, then $\mu_i(1) = 0$ for any $i$, which implies that
+    $\mu_{ij}(1) = 0$ for some $j > i$ by \Cref{prob:02-15}.
+    However, $\mu_{ij}(1)$ is the identity in $A_j$,
+    so $1 = 0$ in $A_j$, which means $A_j$ is the zero ring.
 \end{soln}
 
 \begin{problem}
     \label{prob:02-22}
     Let $(A,\alpha_{ij})$ be a direct system of rings
     and let $\mf N_i$ be the nilradical of $A_i$.
-    Show that $\dirlim N_i$ is the nilradical of $\dirlim A_i$.
+    Show that $\dirlim \mf N_i$ is the nilradical of $A = \dirlim A_i$.
     Conclude that if each $A_i$ is an integral domain,
-    then $\dirlim A_i$ is an integral domain.
+    then $A$ is an integral domain.
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.22}
+    The direct limit of the $\mf N_i$ is equal to the union
+    of the images of the $\mf N_i$ under the maps $\mu_i$.
+    This image is equal to the nilradical of $A$,
+    since on one hand the image of a nilpotent element in $A_i$
+    is nilpotent in $A$, while on the other hand if
+    $x\in\mf N$ is in the nilradical of $A$ with $x^n = 0$,
+    then $x = \mu_i(y)$ and $\mu_i(y^n) = 0$
+    implies that $\mu_{ij}(y^n) = 0$ by \Cref{prob:02-15},
+    so $x$ is the image by $\mu_j$ of a nilpotent element in $A_j$.
+
+    Suppose $x,y\in A$ multiply to zero. By \Cref{prob:02-15},
+    there exist $i\in I$ and $x',y'\in A_i$ such that
+    $\mu_i(x')\mu_i(y') = 0$, so $\mu_i(x') = x$ or $\mu_i(y') = y$ is zero
+    because $A_i$ is an integral domain. Thus, $A$ is an integral domain.
 \end{soln}
 
 \begin{problem}
@@ -624,9 +654,7 @@ and so \(\ker \psi \subseteq \img \phi\). Thus \(\img \phi = \ker \psi\), giving
     of the family $(B_\lambda)_{\lambda\in\Lambda}$.
 \end{problem}
 
-\begin{soln}
-    \todo{sol 2.23}
-\end{soln}
+\emph{no solution needed.}\hfill{}$\square$
 
 \subsection{Flatness and Tor}
 
