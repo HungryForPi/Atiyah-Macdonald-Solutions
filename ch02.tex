@@ -391,7 +391,17 @@
 \end{problem}
 
 \begin{soln}
-    \todo{sol 2.13}
+    Let $f\colon N_B\to N$ be the $B$-module homomorphism determined by
+    $b\tensor n\mapsto bn$ for $b\in B$ and $n\in N$.
+    This is a left inverse for $g$, since for $n\in N$,
+    \begin{equation*}
+        f\circ g(n) = f(1\tensor n) = n.
+    \end{equation*}
+    This implies that $g$ is injective and that the short exact sequence
+    \begin{equation*}
+        0\to N\overset g\to N_B\to N_B/g(N) \to 0
+    \end{equation*}
+    splits, by the splitting lemma.
 \end{soln}
 
 \subsection{Direct limits}
